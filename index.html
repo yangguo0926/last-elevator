@@ -1101,6 +1101,9 @@ button:focus-visible {
   width: 86cqw;
   max-height: 96cqh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   scrollbar-width: none;
   padding: 5.4cqw 6cqw 5.2cqw;
   border-radius: 2cqw;
@@ -1627,12 +1630,13 @@ button:focus-visible {
         <h2 id="rulesTitle" class="rules-title">活到 01F 的规矩</h2>
         <ol class="rules-list">
           <li><b>目标：</b>电梯从 50F 一路降到 01F，最多把 <b>15 名正常人</b> 带到出口大厅。</li>
-          <li><b>操作：</b>停靠开门后，正常人会自己走进来。你唯一要做的，是在合适的时机按「关门」（或键盘 <kbd>空格</kbd> / <kbd>Enter</kbd>）。</li>
+          <li><b>操作：</b>停靠开门后，正常人走到门口就会自动上车，并"叮"一声提示人数 +1。你唯一要做的，是在合适的时机按「关门」（或键盘 <kbd>空格</kbd> / <kbd>Enter</kbd>）。</li>
           <li><b>辨认：</b>不是每个人都是人。<b>画皮乘客</b>会装成上班族、保安、学生或工人走近；还有一分为二的<b>双生诡童</b>、停顿凝视的<b>无面访客</b>、熄灯的<b>断电幽灵</b>、提线抽搐的<b>提线尸</b>与贴地窜行的<b>爬行病人</b>。</li>
-          <li><b>极限卡点：</b>正常人刚跨进门槛的瞬间就按关门，可以把它身后的怪物挡在门外，并累积<b>连击</b>；提前放走正常人会中断连击。</li>
-          <li><b>异常楼层：</b>门上方会显示本层异常：「黑暗」远处只剩轮廓，「疾行」异常体加速，「门机卡滞」门闭合前段挡不住怪物，「电磁干扰」关门延迟生效，「回响」后面还有第二波，「幽灵停靠」空楼层片刻后会有东西贴到眼前。</li>
+          <li><b>人前怪后：</b>混合楼层的怪物永远被挡在同组乘客身后，不会超车，也不会抢在乘客前面进门；提示条会写「先让前面的人上来，再关门！」。等最后一位乘客上车、提示音响起后，提示会变成「人进来了！快关门！」，此时立刻关门就能把它挡在门外。</li>
+          <li><b>极限卡点：</b>正常人走到门口上车的瞬间就按关门，可以把它身后的怪物挡在门外并累积<b>连击</b>；提前放走正常人会中断连击。听到上车提示音后立刻按关门，即使本层有「电磁干扰」或「门机卡滞」也来得及。</li>
+          <li><b>异常楼层：</b>门上方会显示本层异常：「黑暗」远处只剩轮廓，「疾行」异常体加速，「门机卡滞」门闭合前段挡不住怪物，「电磁干扰」关门延迟生效，「回响」后面还有第二波乘客，「幽灵停靠」空楼层片刻后会有东西贴到眼前。</li>
           <li><b>惊魂层：</b>42、34、26、18、10 层会强制停靠，并出现高危组合和异常词条，务必提前准备关门。</li>
-          <li><b>警告：</b>满员后正常人会退回走廊，但怪物依然会进来。门关得够快，它们才只能隔着玻璃看着你。</li>
+          <li><b>警告：</b>满员后正常人会在门口停一下便退回走廊，但怪物依然会进来。门关得够快，它们才只能隔着玻璃看着你。</li>
           <li><b>评级：</b>抵达 1F 后按获救人数、极限卡点、识破异常和最高连击给出 S、A、B、C 评级；S 级至少需要救出 12 人。</li>
         </ol>
         <button id="rulesCloseBtn" class="btn-metal btn-small btn-primary" type="button">
@@ -1730,7 +1734,13 @@ const CONFIG = {
     endingOpenTime: 2.55,    // 1F 大厅开门时间
     closeTime: 0.62,         // 按关门后两扇门合拢的总时间
     lockAt: 0.68,            // closeT 达到该比例后，门外怪物再也挤不进来（极限卡点窗口）
-    humanSlipAt: 0.30,       // closeT 达到该比例后，还没跨过门槛的正常人也上不来
+    humanSlipAt: 0.30,       // closeT 达到该比例后，还没走到门口的正常人也上不来
+    humanEnterZ: 0.16,       // 正常人走到门口即算上车并响提示音，不再贴到镜头前傻等
+    humanApproachMul: 1.28,  // 走到最后一段门口时略微加快脚步
+    boardingTime: 0.30,      // 上车淡出动画时长（秒）
+    monsterEnterZ: 0.015,    // 怪物必须真正跨过门槛才判负
+    blockedPause: 0.18,      // 满员时，门外乘客在门口愣一下的时长
+    blockedRetreatTo: 0.38,  // 满员乘客退回走廊的深度，随后消失
     slideTravel: 196         // 单扇门滑开的像素距离（设计坐标 540×960）
   },
 
@@ -1766,24 +1776,22 @@ const CONFIG = {
   spawn: {
     /* 按楼层分段：从上往下依次取第一个 floor >= minFloor 的档位 */
     bands: [
-      { minFloor: 31, weights: { humans: 40, mixed: 26, monsters: 24, empty: 10 }, twoHumans: 0.30, threeHumans: 0.12, twoMonsters: 0.06, mixedTwoHumans: 0.14, trapGap: [0.92, 1.28], pureScare: 0.10 },
-      { minFloor: 21, weights: { humans: 32, mixed: 33, monsters: 27, empty: 8 },  twoHumans: 0.34, threeHumans: 0.20, twoMonsters: 0.15, mixedTwoHumans: 0.22, trapGap: [0.82, 1.14], pureScare: 0.12 },
-      { minFloor: 11, weights: { humans: 25, mixed: 38, monsters: 31, empty: 6 },  twoHumans: 0.38, threeHumans: 0.28, twoMonsters: 0.25, mixedTwoHumans: 0.30, trapGap: [0.72, 0.96], pureScare: 0.15 },
-      { minFloor: 2,  weights: { humans: 18, mixed: 42, monsters: 35, empty: 5 },  twoHumans: 0.42, threeHumans: 0.36, twoMonsters: 0.35, mixedTwoHumans: 0.44, trapGap: [0.64, 0.88], pureScare: 0.18 }
+      { minFloor: 31, weights: { humans: 40, mixed: 26, monsters: 24, empty: 10 }, twoHumans: 0.30, threeHumans: 0.12, twoMonsters: 0.06, mixedTwoHumans: 0.14, pureScare: 0.10 },
+      { minFloor: 21, weights: { humans: 32, mixed: 33, monsters: 27, empty: 8 },  twoHumans: 0.34, threeHumans: 0.20, twoMonsters: 0.15, mixedTwoHumans: 0.22, pureScare: 0.12 },
+      { minFloor: 11, weights: { humans: 25, mixed: 38, monsters: 31, empty: 6 },  twoHumans: 0.38, threeHumans: 0.28, twoMonsters: 0.25, mixedTwoHumans: 0.30, pureScare: 0.15 },
+      { minFloor: 2,  weights: { humans: 18, mixed: 42, monsters: 35, empty: 5 },  twoHumans: 0.42, threeHumans: 0.36, twoMonsters: 0.35, mixedTwoHumans: 0.44, pureScare: 0.18 }
     ],
     /* 10F 以下的额外加压：随楼层接近 2F，按 k=0.55→1.0 逐渐生效 */
     belowTenFloor: 10,
     belowTen: {
       weightsAdd: { humans: -4, mixed: 7, monsters: 5, empty: -2 },
-      trapGapScale: 0.82,            // 混合陷阱的尾随间隔更短，更考反应
       twoMonstersAdd: 0.16,
       mixedTwoHumansAdd: 0.18,
       threeHumansAdd: 0.12,
       pureScareAdd: 0.10,
       chainsawWeightAdd: 5,          // 电锯屠夫权重增加
       mimicWeightAdd: 4,             // 画皮乘客权重增加
-      newMonsterWeightAdd: 3,        // 新机制怪物在低层权重增加
-      farStartRelief: 0.05           // 极少数怪物会晚一点出现（保留反应窗口，不超过 1 即安全）
+      newMonsterWeightAdd: 3         // 新机制怪物在低层权重增加
     },
 
     /* 画皮乘客可能伪装成的正常人外形 */
@@ -1826,9 +1834,21 @@ const CONFIG = {
     },
     stagger: {
       humanDelay: 0.28,       // 两位正常人先后出现
-      monsterDelay: 0.36,     // 两只怪物先后出现
-      trapMinSpawnDelay: 0.16,// 尾随怪物最早何时从尽头出现
-      secondTrapDelay: 0.72   // 惊魂层第二只尾随怪的到达间隔
+      monsterDelay: 0.36      // 两只怪物先后出现
+    },
+
+    /* 混合楼层“人前怪后”规则：
+     * 尾随怪永远不能超过前面同组乘客；最后一位乘客上车并响起提示音后，
+     * 尾随怪至少还要经过 safeWindow 秒才够得到门槛，保证“听声即关门”一定来得及。 */
+    tether: {
+      monsterSpawnAfterHuman: 0.75, // 尾随怪至少等最后一位乘客走出 followGap 的纵深后，再从尽头出现
+      echoHumanDelay: 0.14,         // 回响楼层第二波乘客现身间隔
+      followGap: 0.22,              // 第一只尾随怪与最后一位乘客保持的纵深差
+      secondFollowGap: 0.34,        // 惊魂层第二只尾随怪更靠后
+      secondSpawnDelay: 0.40,       // 第二只尾随怪稍晚现身
+      secondReleaseExtra: 0.28,     // 第二只尾随怪额外晚冲一会儿
+      safeWindow: 0.96,             // 从上车提示音到怪物抵达门槛的最短安全时间（秒）
+      minReleasePause: 0.34         // 最后一位乘客上车后，尾随怪原地蓄力的最短停顿
     }
   },
 
@@ -1854,8 +1874,7 @@ const CONFIG = {
   /* 难度爬升：楼层越低，异常体移动越快 */
   difficulty: {
     monsterSpeedAtTop: 1.06,
-    monsterSpeedAtBottom: 1.18,
-    minTrapGap: 0.58
+    monsterSpeedAtBottom: 1.18
   },
 
   /* 惊魂层：强制停靠、强制异常、强制高危事件 */
@@ -8323,41 +8342,29 @@ function rollModifier(floor, forceHard) {
   return makeModifier(type, nightmare);
 }
 
-function pickMonsterType(belowK) {
+function monsterWeightAt(type, belowK) {
   const bt = CONFIG.spawn.belowTen;
   const newSet = ['splitTwin', 'puppetCorpse', 'facelessVisitor', 'breakerGhost', 'spiderPatient'];
-  const list = CONFIG.spawn.monsterWeights.map(([type, w]) => {
-    let weight = w;
-    if (belowK > 0 && type === 'chainsawButcher') weight += bt.chainsawWeightAdd * belowK;
-    if (belowK > 0 && type === 'mimicPassenger') weight += bt.mimicWeightAdd * belowK;
-    if (belowK > 0 && newSet.indexOf(type) >= 0) weight += bt.newMonsterWeightAdd * belowK;
-    return [type, weight];
-  });
-  return pickWeighted(list);
+  let weight = 10;
+  for (const [t, w] of CONFIG.spawn.monsterWeights) if (t === type) { weight = w; break; }
+  if (belowK > 0 && type === 'chainsawButcher') weight += bt.chainsawWeightAdd * belowK;
+  if (belowK > 0 && type === 'mimicPassenger') weight += bt.mimicWeightAdd * belowK;
+  if (belowK > 0 && newSet.indexOf(type) >= 0) weight += bt.newMonsterWeightAdd * belowK;
+  return weight;
 }
 
-/* 估算一只怪物从 z=1 走到门槛所需时间（含特殊加速） */
-function estimateTravelTime(type, speed) {
-  const cfg = CONFIG.actors.monster[type];
-  if (type === 'longArms') {
-    const dashSpd = (cfg.dashSpeed[0] + cfg.dashSpeed[1]) * 0.5;
-    return (1 - cfg.dashAtZ) / speed + cfg.dashAtZ / dashSpd;
-  }
-  if (type === 'zombieOffice') {
-    const t1 = (1 - cfg.lungeAtZ) / speed;
-    return t1 + cfg.lungeAtZ / (speed * cfg.lungeMul);
-  }
-  if (type === 'floatingGirl') return 1 / speed;
-  if (type === 'puppetCorpse') {
-    const cyc = cfg.freezeTime + cfg.lurchTime;
-    return 1 / (speed * cfg.lurchMul * (cfg.lurchTime / cyc));
-  }
-  if (type === 'facelessVisitor') return 1 / speed + cfg.stareTime;
-  if (type === 'spiderPatient') {
-    const t1 = (1 - cfg.dashAtZ) / speed;
-    return t1 + cfg.dashAtZ / (speed * cfg.dashMul);
-  }
-  return 1 / speed;
+function pickMonsterType(belowK) {
+  return pickWeighted(CONFIG.spawn.monsterWeights.map(([type]) => [type, monsterWeightAt(type, belowK)]));
+}
+
+/* 尾随在乘客身后的怪物：排除不会跨门槛的悬浮女孩，以及当前组已出现过的类型 */
+function pickTrailingMonsterType(belowK, exclude) {
+  const banned = ['floatingGirl'].concat(exclude || []);
+  let pool = CONFIG.spawn.monsterWeights
+    .map(([type]) => [type, monsterWeightAt(type, belowK)])
+    .filter(([type]) => banned.indexOf(type) < 0);
+  if (!pool.length) pool = [['zombieOffice', 1]];
+  return pickWeighted(pool);
 }
 
 function jitterLane(lane, amt = 0.035) {
@@ -8386,11 +8393,15 @@ function generateEvent(floor) {
   const addHuman = (lane, spawnAt) => {
     const type = pick(HUMAN_TYPE_LIST);
     const cfg = CONFIG.actors.human[type];
-    plan.push({ role: 'human', type, lane: jitterLane(lane), spawnAt, speed: randRange(cfg.speed[0], cfg.speed[1]) });
+    const spec = { role: 'human', type, lane: jitterLane(lane), spawnAt, speed: randRange(cfg.speed[0], cfg.speed[1]) };
+    plan.push(spec);
+    return spec;
   };
   const addMonster = (type, lane, spawnAt) => {
     const cfg = CONFIG.actors.monster[type];
-    plan.push({ role: 'monster', type, lane: jitterLane(lane, 0.025), spawnAt: Math.max(0, spawnAt), speed: randRange(cfg.speed[0], cfg.speed[1]) });
+    const spec = { role: 'monster', type, lane: jitterLane(lane, 0.025), spawnAt: Math.max(0, spawnAt), speed: randRange(cfg.speed[0], cfg.speed[1]) };
+    plan.push(spec);
+    return spec;
   };
 
   if (kind === 'humans') {
@@ -8429,78 +8440,70 @@ function generateEvent(floor) {
       }
     }
   } else if (kind === 'mixed') {
+    const T = S.tether;
+    const gid = 'mix_' + Math.floor(Math.random() * 1e9).toString(36);
     const twoChance = band.mixedTwoHumans + (k > 0 ? bt.mixedTwoHumansAdd * k : 0);
     const hCount = (night || Math.random() < twoChance) ? 2 : 1;
-    const humanSpecs = [];
-    let lastArrive = 0;
+    let lastHumanSpawn = 0;
     for (let i = 0; i < hCount; i++) {
       const lane = hCount === 1 ? L.mixedHumansOne[0] : L.mixedHumansTwo[i];
-      const sub = plan.length;
-      addHuman(lane, i === 0 ? 0 : S.stagger.humanDelay);
-      const spec = plan[plan.length - 1];
-      humanSpecs.push(spec);
-      lastArrive = Math.max(lastArrive, spec.spawnAt + 1 / spec.speed);
+      const hs = addHuman(lane, i === 0 ? 0 : S.stagger.humanDelay);
+      hs.trailingGroup = gid;
+      lastHumanSpawn = Math.max(lastHumanSpawn, hs.spawnAt);
     }
-    /* 尾随怪物：比最后一名人类晚 trapGap 秒抵达门槛 */
-    let trapGap = randRange(band.trapGap[0], band.trapGap[1]);
-    if (k > 0) trapGap *= lerp(1, bt.trapGapScale, k);
-    if (night) trapGap *= 0.88;
-    const hasteMul = (game.modifier && game.modifier.type === 'haste') ? CONFIG.anomaly.types.haste.speedMul : 1;
-    const effMul = getMonsterSpeedRamp(floor) * hasteMul;
-    trapGap = Math.max(trapGap, CONFIG.difficulty.minTrapGap * effMul);
-    let mType = pickMonsterType(k);
-    for (let tries = 0; night && mType === 'floatingGirl' && tries < 5; tries++) mType = pickMonsterType(k);
-    if (night && mType === 'floatingGirl') mType = 'zombieOffice';
+    /* 尾随怪物 1：永远不能超过同组乘客；等最后一位乘客上车并响提示音后，再蓄力追击 */
+    const mType = pickTrailingMonsterType(k);
     const mCfg = CONFIG.actors.monster[mType];
     const mSpeed = randRange(mCfg.speed[0], mCfg.speed[1]);
-    const travel = estimateTravelTime(mType, mSpeed);
-    let spawnAt = lastArrive + trapGap - travel;
-    if (mType === 'floatingGirl') {
-      /* 悬浮女孩会停在走廊中段升空：让她和人类差不多同时从尽头出现 */
-      spawnAt = Math.min(spawnAt, 0.12 + Math.random() * 0.12);
-    }
-    spawnAt = Math.max(S.stagger.trapMinSpawnDelay, spawnAt);
-    if (k > 0 && Math.random() < 0.45) spawnAt += bt.farStartRelief * k * Math.random();
-    plan.push({ role: 'monster', type: mType, lane: jitterLane(L.mixedMonster, 0.025), spawnAt, speed: mSpeed });
-    /* 惊魂层：一定概率还有第二只更晚出现的尾随怪物 */
+    const spawnAt = lastHumanSpawn + T.monsterSpawnAfterHuman;
+    plan.push({
+      role: 'monster', type: mType, lane: jitterLane(L.mixedMonster, 0.025),
+      spawnAt, speed: mSpeed, trailingGroup: gid,
+      followGap: T.followGap, releaseExtra: 0
+    });
+    /* 惊魂层：一定概率还有第二只更晚现身、更靠后的尾随怪物 */
     const nightCfg = S.nightmare || { secondTrapChance: 0.32 };
     if (night && Math.random() < nightCfg.secondTrapChance) {
-      let m2 = pickMonsterType(k);
-      for (let tries = 0; tries < 5 && (m2 === 'floatingGirl' || m2 === 'splitTwin') ; tries++) m2 = pickMonsterType(k);
-      if (m2 === 'floatingGirl' || m2 === 'splitTwin') m2 = 'zombieOffice';
-      if (m2 === mType) m2 = (mType === 'spiderPatient' ? 'puppetCorpse' : 'spiderPatient');
+      const m2 = pickTrailingMonsterType(k, [mType, 'splitTwin']);
       const m2Cfg = CONFIG.actors.monster[m2];
       const m2Speed = randRange(m2Cfg.speed[0], m2Cfg.speed[1]);
-      const travel2 = estimateTravelTime(m2, m2Speed);
-      const arrive2 = lastArrive + trapGap + S.stagger.secondTrapDelay;
-      const spawnAt2 = Math.max(S.stagger.trapMinSpawnDelay, arrive2 - travel2);
-      plan.push({ role: 'monster', type: m2, lane: jitterLane(0.33, 0.025), spawnAt: spawnAt2, speed: m2Speed });
+      plan.push({
+        role: 'monster', type: m2, lane: jitterLane(0.33, 0.025),
+        spawnAt: spawnAt + T.secondSpawnDelay, speed: m2Speed, trailingGroup: gid,
+        followGap: T.secondFollowGap, releaseExtra: T.secondReleaseExtra
+      });
     }
   }
-  /* 回响楼层：第一波之后再追加第二波（可能先来一个正常人，再跟一只怪物） */
-  if (game.modifier && game.modifier.type === 'echo' && plan.length > 0) {
-    let baseArrive = 0;
+  /* 回响楼层：仅当第一波全是正常人且还有空位时追加第二波。
+   * 第二波先出现一名乘客，尾随怪一定跟在该乘客身后，绝不出现“人走在怪后面”。 */
+  const echoEligible = game.modifier && game.modifier.type === 'echo'
+    && plan.length > 0 && plan.every(p => p.role === 'human')
+    && game.passengers + plan.length < CONFIG.maxPassengers;
+  if (echoEligible) {
+    const T = S.tether;
+    const D = CONFIG.door;
+    let baseBoard = 0;
     for (const p of plan) {
-      const travel = p.role === 'human' ? 1 / p.speed : estimateTravelTime(p.type, p.speed);
-      baseArrive = Math.max(baseArrive, (p.spawnAt || 0) + travel);
+      const t = (1 - D.humanEnterZ) / Math.max(0.05, p.speed);
+      baseBoard = Math.max(baseBoard, (p.spawnAt || 0) + t);
     }
-    const effMul = getMonsterSpeedRamp(floor) * ((game.modifier && game.modifier.type === 'haste') ? CONFIG.anomaly.types.haste.speedMul : 1);
-    let nextArrive = baseArrive;
-    if (Math.random() < 0.50 && game.passengers < CONFIG.maxPassengers) {
-      const hType = pick(HUMAN_TYPE_LIST);
-      const hCfg = CONFIG.actors.human[hType];
-      const hSpeed = randRange(hCfg.speed[0], hCfg.speed[1]);
-      nextArrive = baseArrive + 0.55;
-      plan.push({ role: 'human', type: hType, lane: jitterLane(0.06), spawnAt: Math.max(0.30, nextArrive - 1 / hSpeed), speed: hSpeed });
-    }
-    let emType = pickMonsterType(k);
-    for (let tries = 0; emType === 'floatingGirl' && tries < 5; tries++) emType = pickMonsterType(k);
-    if (emType === 'floatingGirl') emType = 'zombieOffice';
+    const gid = 'echo_' + Math.floor(Math.random() * 1e9).toString(36);
+    const hType = pick(HUMAN_TYPE_LIST);
+    const hCfg = CONFIG.actors.human[hType];
+    const hSpeed = randRange(hCfg.speed[0], hCfg.speed[1]);
+    const hSpawn = Math.max(0.30, baseBoard + T.echoHumanDelay);
+    plan.push({
+      role: 'human', type: hType, lane: jitterLane(0.06),
+      spawnAt: hSpawn, speed: hSpeed, trailingGroup: gid
+    });
+    const emType = pickTrailingMonsterType(k);
     const emCfg = CONFIG.actors.monster[emType];
     const emSpeed = randRange(emCfg.speed[0], emCfg.speed[1]);
-    const emTravel = estimateTravelTime(emType, emSpeed) / Math.max(0.5, effMul);
-    nextArrive += 0.72 + Math.random() * 0.16;
-    plan.push({ role: 'monster', type: emType, lane: jitterLane(0.24), spawnAt: Math.max(0.45, nextArrive - emTravel), speed: emSpeed });
+    plan.push({
+      role: 'monster', type: emType, lane: jitterLane(0.24),
+      spawnAt: hSpawn + T.monsterSpawnAfterHuman, speed: emSpeed,
+      trailingGroup: gid, followGap: T.followGap, releaseExtra: 0
+    });
   }
   /* kind === 'empty' 时不生成任何角色 */
   plan.sort((a, b) => a.spawnAt - b.spawnAt);
@@ -8550,6 +8553,11 @@ function makeEntity(spec) {
     breakCue: false,
     zigT: Math.random() * TAU,
     spawnFade: spec.spawnFade != null ? spec.spawnFade : null,
+    trailingGroup: spec.trailingGroup != null ? spec.trailingGroup : null,
+    tetherReleased: spec.trailingGroup == null || !!spec.tetherReleased,
+    followGap: spec.followGap != null ? spec.followGap : 0,
+    releaseExtra: spec.releaseExtra || 0,
+    chaseHoldT: 0,
     blockedT: 0,
     locked: false,
     refused: false,
@@ -8566,6 +8574,39 @@ function triggerFloatingGirl(e, fromClose) {
   if (fromClose) e.z = Math.min(e.z, cfg.triggerZ);
   AudioEngine.floatCue();
   game.shake = Math.max(game.shake, 2.0);
+}
+
+/* 估算尾随怪解除牵制后最快的追门速度（用于保证“听声即关门”的最短安全窗口） */
+function getMonsterChaseSpeedEstimate(e) {
+  const cfg = CONFIG.actors.monster[e.type] || {};
+  const base = Math.max(0.12, e.baseSpeed || e.speed || 0.32);
+  if (e.type === 'longArms' && cfg.dashSpeed) return Math.max(base, cfg.dashSpeed[1]);
+  if (e.type === 'zombieOffice' && cfg.lungeMul) return Math.max(base, base * cfg.lungeMul);
+  if (e.type === 'spiderPatient' && cfg.dashMul) return Math.max(base, base * cfg.dashMul);
+  if (e.type === 'puppetCorpse' && cfg.lurchMul) return Math.max(base, base * cfg.lurchMul);
+  if (e.type === 'facelessVisitor' && cfg.resumeMul) return Math.max(base, base * cfg.resumeMul);
+  return base;
+}
+
+/* 最后一位同组乘客已经上车：解除牵制，先原地蓄力，再保证足够的安全反应窗口 */
+function releaseTrailingMonster(e) {
+  const T = CONFIG.spawn.tether;
+  const D = CONFIG.door;
+  e.tetherReleased = true;
+  e.z = Math.max(e.z, D.humanEnterZ + 0.03);
+  if (e.type === 'mimicPassenger') {
+    e.reveal = 1;
+    e.revealTent = 1;
+    if (!e.mimicRevealedCue) {
+      e.mimicRevealedCue = true;
+      AudioEngine.glitchCue();
+      game.shake = Math.max(game.shake, 1.6);
+    }
+  }
+  if (e.type === 'facelessVisitor') e.reveal = 1;
+  const dist = Math.max(0, e.z - D.monsterEnterZ);
+  const travel = dist / getMonsterChaseSpeedEstimate(e);
+  e.chaseHoldT = Math.max(T.minReleasePause, T.safeWindow - travel) + (e.releaseExtra || 0);
 }
 
 /* 更新所有实体；返回 false 表示这一帧内触发了跳吓，调用方应立即停止后续状态推进 */
@@ -8587,7 +8628,7 @@ function updateEntities(dt) {
 
     /* ---- 已进门动画 ---- */
     if (e.state === 'boarding') {
-      e.boardT += dt / 0.40;
+      e.boardT += dt / Math.max(0.08, D.boardingTime || 0.30);
       if (e.boardT >= 1) { e.boardT = 1; e.state = 'gone'; }
       continue;
     }
@@ -8598,14 +8639,16 @@ function updateEntities(dt) {
     }
     /* ---- 被满员拦在门口：愣一下后退回走廊并离开，不再挡在脸前 ---- */
     if (e.state === 'blocked') {
+      const pause = D.blockedPause != null ? D.blockedPause : 0.18;
+      const backTo = D.blockedRetreatTo != null ? D.blockedRetreatTo : 0.38;
       e.blockedT = (e.blockedT || 0) + dt;
-      if (e.blockedT < 0.24) {
-        e.z = 0.015;
+      if (e.blockedT < pause) {
+        e.z = D.humanEnterZ;
         e.walkPhase += dt * 2.2;
       } else {
-        e.z = Math.min(0.30, e.z + dt * 0.66);
-        e.walkPhase += dt * (2.8 + (e.z - 0.015) * 10);
-        if (e.z >= 0.295) e.state = 'gone';
+        e.z = Math.min(backTo, e.z + dt * 0.78);
+        e.walkPhase += dt * (2.8 + (e.z - D.humanEnterZ) * 10);
+        if (e.z >= backTo - 0.006) e.state = 'gone';
       }
       continue;
     }
@@ -8628,8 +8671,34 @@ function updateEntities(dt) {
         if (!holdOpen) {
           e.locked = true;
           e.speed = 0;
+          e.tetherReleased = true;
           continue;
         }
+      }
+
+      /* 尾随怪：同组还有乘客没上车时，永远被挡在最后一位乘客身后，绝不超车 */
+      if (e.trailingGroup != null && !e.tetherReleased) {
+        const mates = game.entities.filter(h => h.role === 'human' && h.trailingGroup === e.trailingGroup && h.state === 'active' && !h.refused);
+        if (mates.length > 0) {
+          let rearZ = 0;
+          for (const h of mates) if (h.z > rearZ) rearZ = h.z;
+          const minZ = Math.min(1, rearZ + (e.followGap || CONFIG.spawn.tether.followGap));
+          e.z = Math.max(e.z - e.speed * dt, minZ);
+          e.walkPhase += dt * (7.5 + e.speed * 8.5);
+          continue;
+        }
+        releaseTrailingMonster(e);
+      }
+      /* 已解除牵制但还在蓄力：原地僵住，给玩家听提示音后按关门的时间 */
+      if (e.trailingGroup != null && e.tetherReleased && e.chaseHoldT > 0) {
+        e.chaseHoldT = Math.max(0, e.chaseHoldT - dt);
+        e.walkPhase += dt * 3.4;
+        if (e.chaseHoldT <= 0) {
+          AudioEngine.dashCue();
+          game.shake = Math.max(game.shake, 1.8);
+          game.tickPulse = 1;
+        }
+        continue;
       }
 
       /* 画皮乘客：伪装成上班族 / 保安，走到近处才现形 */
@@ -8764,14 +8833,16 @@ function updateEntities(dt) {
       e.z -= e.speed * dt;
       e.walkPhase += dt * (7.5 + e.speed * 8.5) * (e.dashing ? 1.5 : 1);
     } else {
-      /* 正常人 */
-      e.z -= e.speed * dt;
-      e.walkPhase += dt * (8.2 + e.speed * 9.0);
+      /* 正常人：走到门口最后一段略微加快，减少贴脸停留 */
+      const approachMul = e.z < 0.36 ? (D.humanApproachMul || 1.25) : 1;
+      e.z -= e.speed * approachMul * dt;
+      e.walkPhase += dt * (8.2 + e.speed * 9.0) * approachMul;
     }
 
-    /* ---- 抵达门槛 ---- */
-    if (e.z <= 0.015) {
-      e.z = 0.015;
+    /* ---- 抵达门槛：正常人走到门口就算上车；怪物必须真正跨进门槛才算失败 ---- */
+    const enterZ = e.role === 'human' ? D.humanEnterZ : (D.monsterEnterZ != null ? D.monsterEnterZ : 0.015);
+    if (e.z <= enterZ) {
+      e.z = enterZ;
       if (e.role === 'human') {
         const canEnter = st === 'EVENT' || (st === 'CLOSING' && game.closeT < D.humanSlipAt);
         if (!e.refused && game.passengers < CONFIG.maxPassengers) {
@@ -9096,19 +9167,31 @@ function setToast(text, kind = 'info', dur = 1.35) {
 /* 根据按关门瞬间的场面结算极限卡点 / 失误 / 识破异常，并维护连击 */
 function evaluateClosePerformance() {
   const R = CONFIG.rank;
-  const activeHumans = game.entities.filter(e => e.role === 'human' && e.state === 'active' && !e.refused);
-  const pendingHumans = game.entities.filter(e => e.role === 'human' && e.state === 'pending');
+  const D = CONFIG.door;
+  const full = game.passengers >= CONFIG.maxPassengers;
+  /* 已满员时，门口的正常人本来就进不来，不能算“放走乘客” */
+  const activeHumans = full ? [] : game.entities.filter(e => e.role === 'human' && e.state === 'active' && !e.refused);
+  const pendingHumans = full ? [] : game.entities.filter(e => e.role === 'human' && e.state === 'pending');
   const boarding = game.entities.some(e => e.role === 'human' && e.state === 'boarding');
   const activeMonsters = game.entities.filter(e => e.role === 'monster' && e.state === 'active');
   const justBoarded = game.lastBoardAt > -5 && (game.time - game.lastBoardAt) <= R.perfectWindow;
-  if (activeHumans.length > 0 || pendingHumans.length > 0) {
-    const lost = activeHumans.length + pendingHumans.length;
+  /* 刚按关门时还在门口一两步内的乘客，会在门合拢前段挤进来：不算放走，按极限卡点计时 */
+  const closeDur = game.closeTime || D.closeTime || 0.62;
+  const slipTime = D.humanSlipAt * closeDur;
+  const willSlipIn = e => {
+    const sp = Math.max(0.05, e.speed * (e.z < 0.36 ? (D.humanApproachMul || 1.25) : 1));
+    return (e.z - D.humanEnterZ) <= sp * slipTime + 0.002;
+  };
+  const boardingSoon = activeHumans.some(willSlipIn);
+  const missedActive = activeHumans.filter(e => !willSlipIn(e));
+  const lost = missedActive.length + pendingHumans.length;
+  if (lost > 0) {
     game.stats.missed += lost;
     const hadCombo = game.combo;
     game.combo = 0;
     setToast(hadCombo >= 2 ? '放走了 ' + lost + ' 人！连击中断' : '放走了 ' + lost + ' 人！', 'bad', 1.45);
     game.shake = Math.max(game.shake, 1.2);
-  } else if (boarding || justBoarded) {
+  } else if (boarding || justBoarded || boardingSoon) {
     game.combo++;
     game.bestCombo = Math.max(game.bestCombo, game.combo);
     game.stats.perfect++;
@@ -9569,15 +9652,34 @@ function refreshHintsAndThreat() {
     game.canClose = true;
     const active = game.entities.filter(e => e.state === 'active');
     const pending = game.entities.filter(e => e.state === 'pending');
-    const monsters = active.filter(e => e.role === 'monster' && !isMonsterDisguised(e));
-    const disguisedActive = active.filter(e => e.role === 'monster' && isMonsterDisguised(e));
+    const activeMonsters = active.filter(e => e.role === 'monster');
+    const holding = activeMonsters.filter(e => e.trailingGroup != null && !e.tetherReleased);
+    const freeActive = activeMonsters.filter(e => !(e.trailingGroup != null && !e.tetherReleased));
+    const monsters = freeActive.filter(e => !isMonsterDisguised(e));
+    const disguisedActive = freeActive.filter(e => isMonsterDisguised(e));
     const humans = active.filter(e => e.role === 'human' && !e.refused);
     const humanLike = humans.length + disguisedActive.length;
     const blocked = active.filter(e => e.role === 'human' && e.refused);
+    const boarding = game.entities.filter(e => e.role === 'human' && e.state === 'boarding');
+    const justBoarded = game.lastBoardAt > -5 && (game.time - game.lastBoardAt) <= 0.55;
+    const releasedTetherThreat = activeMonsters.some(e => e.trailingGroup != null && e.tetherReleased && !e.locked);
+    const pendingTether = pending.some(e => e.role === 'monster' && e.trailingGroup != null);
     const full = game.passengers >= CONFIG.maxPassengers;
-    const echoPending = !!(game.modifier && game.modifier.type === 'echo') && pending.length > 0;
+    const echoPending = !!(game.modifier && game.modifier.type === 'echo') && pending.some(e => e.role === 'human');
 
-    if (monsters.length) {
+    /* 最后一位乘客刚上车并响过提示音：不管身后是什么怪，都先给出最明确的关门指令 */
+    if ((boarding.length > 0 || justBoarded) && (releasedTetherThreat || activeMonsters.length > 0)) {
+      threat = 0.72;
+      danger = true;
+      urgent = true;
+      if (full) {
+        hint = '已满员！别让任何东西进来，按「关门」下降。';
+        key = 'event-full-board';
+      } else {
+        hint = '人进来了！快关门！';
+        key = 'event-board-close';
+      }
+    } else if (monsters.length) {
       const nonFloat = monsters.filter(e => !(e.type === 'floatingGirl' && e.floated));
       const minZ = Math.min(...monsters.map(e => e.z));
       const nearZ = nonFloat.length ? Math.min(...nonFloat.map(e => e.z)) : 1;
@@ -9609,13 +9711,18 @@ function refreshHintsAndThreat() {
         }
       }
     } else if (humanLike > 0) {
-      threat = 0.10;
+      threat = holding.length > 0 ? 0.22 : 0.10;
       if (full) {
         hint = '已满员！别让任何东西进来，按「关门」下降。';
+        if (holding.length > 0 || pendingTether) { urgent = true; danger = true; }
         key = 'event-full';
       } else if (echoPending) {
         hint = '后面还有第二波，先别关门！';
         key = 'event-echo-wait';
+      } else if (humans.length > 0) {
+        const hasChaserBehind = holding.length > 0 || pendingTether;
+        hint = hasChaserBehind ? '先让前面的人上来，再关门！' : '先让前面的人上来，再关门。';
+        key = hasChaserBehind ? 'event-escort-wait' : 'event-wait';
       } else if (pending.length > 0) {
         hint = '等人上来，按「关门」继续下降。';
         key = 'event-wait';
@@ -11058,7 +11165,12 @@ function bindInput() {
   document.addEventListener('contextmenu', ev => ev.preventDefault());
   document.addEventListener('dblclick', ev => ev.preventDefault());
   document.addEventListener('gesturestart', ev => ev.preventDefault());
-  dom.stage.addEventListener('touchmove', ev => ev.preventDefault(), { passive: false });
+  dom.stage.addEventListener('touchmove', ev => {
+    /* 玩法弹窗内容较长时允许在卡片内部上下滑动查看全文与“知道了”按钮 */
+    const scrollBox = ev.target && ev.target.closest ? ev.target.closest('.rules-card') : null;
+    if (scrollBox) return;
+    ev.preventDefault();
+  }, { passive: false });
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
