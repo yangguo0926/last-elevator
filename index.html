@@ -101,11 +101,69 @@ button:focus-visible {
   position: absolute;
   top: 0;
   right: 0;
+  width: 100%;
+  box-sizing: border-box;
   z-index: 12;
   display: flex;
   justify-content: flex-end;
   padding: max(2.2cqw, env(safe-area-inset-top, 0px)) max(2.8cqw, env(safe-area-inset-right, 0px)) 0 0;
   pointer-events: none;
+}
+
+.combo-badge {
+  position: absolute;
+  left: max(2.8cqw, env(safe-area-inset-left, 0px));
+  top: max(2.2cqw, env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15cqw;
+  min-width: 15.5cqw;
+  padding: 0.8cqw 2.2cqw 0.9cqw;
+  border-radius: 1.1cqw;
+  border: 0.2cqw solid rgba(255, 190, 95, 0.62);
+  background:
+    linear-gradient(180deg, rgba(39, 26, 11, 0.92), rgba(11, 8, 5, 0.88));
+  box-shadow:
+    0 0.5cqw 1.6cqw rgba(0, 0, 0, 0.7),
+    0 0 2.4cqw rgba(255, 150, 40, 0.24),
+    inset 0 0.18cqw 0 rgba(255, 230, 180, 0.14);
+  color: #ffe0a0;
+  pointer-events: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.combo-badge .combo-x {
+  font-family: var(--font-num);
+  font-size: 2.7cqw;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #e9c37a;
+  white-space: nowrap;
+}
+.combo-badge .combo-x b {
+  font-weight: 400;
+  font-size: 4.9cqw;
+  color: #ffe4a8;
+  text-shadow: 0 0 1.4cqw rgba(255, 190, 80, 0.6);
+}
+.combo-badge .combo-label {
+  font-size: 2.05cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #c7a05c;
+  white-space: nowrap;
+}
+.combo-badge.hot {
+  border-color: #ffc061;
+  box-shadow:
+    0 0.5cqw 1.6cqw rgba(0, 0, 0, 0.7),
+    0 0 3cqw rgba(255, 176, 60, 0.48),
+    inset 0 0.18cqw 0 rgba(255, 236, 190, 0.22);
+  animation: comboPulse 0.72s ease-in-out infinite alternate;
+}
+@keyframes comboPulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.045); filter: brightness(1.14); }
 }
 
 .sound-btn {
@@ -260,6 +318,114 @@ button:focus-visible {
   40% { transform: translateX(calc(-50% + 1.1cqw)); }
   60% { transform: translateX(calc(-50% - 0.7cqw)); }
   80% { transform: translateX(calc(-50% + 0.5cqw)); }
+}
+
+/* ============================================================
+   异常楼层词条 & 连击反馈飘字
+   ============================================================ */
+.anomaly-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 28.2cqh;
+  z-index: 11;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  max-width: 86%;
+  padding: 0.85cqw 2.7cqw 0.9cqw;
+  border-radius: 999px;
+  border: 0.18cqw solid rgba(116, 198, 184, 0.52);
+  background: linear-gradient(180deg, rgba(10, 16, 18, 0.94), rgba(3, 5, 6, 0.9));
+  box-shadow:
+    0 0.6cqw 1.9cqw rgba(0, 0, 0, 0.72),
+    0 0 2cqw rgba(90, 190, 176, 0.18),
+    inset 0 0.18cqw 0 rgba(255, 255, 255, 0.06);
+  color: #bfe6df;
+  font-size: 2.62cqw;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.anomaly-badge .anomaly-dot {
+  flex: 0 0 auto;
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: 50%;
+  background: #7fd0c4;
+  box-shadow: 0 0 1.1cqw rgba(127, 208, 196, 0.9);
+}
+.anomaly-badge.next { opacity: 0.94; }
+.anomaly-badge.nightmare {
+  border-color: rgba(255, 98, 56, 0.78);
+  color: #ffd7c4;
+  background: linear-gradient(180deg, rgba(38, 11, 6, 0.95), rgba(12, 4, 3, 0.92));
+  box-shadow:
+    0 0.6cqw 1.9cqw rgba(0, 0, 0, 0.72),
+    0 0 2.8cqw rgba(255, 84, 40, 0.34),
+    inset 0 0.18cqw 0 rgba(255, 210, 180, 0.1);
+  animation: anomalyDanger 1.15s steps(2, end) infinite;
+}
+.anomaly-badge.nightmare .anomaly-dot {
+  background: #ff6a40;
+  box-shadow: 0 0 1.4cqw rgba(255, 90, 50, 0.95);
+}
+@keyframes anomalyDanger {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
+}
+
+.feedback-toast {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  z-index: 14;
+  transform: translate(-50%, -50%);
+  padding: 1.15cqw 3.4cqw 1.2cqw;
+  border-radius: 1.1cqw;
+  border: 0.22cqw solid rgba(255, 206, 120, 0.68);
+  background: rgba(12, 8, 3, 0.88);
+  box-shadow:
+    0 0 3cqw rgba(255, 160, 50, 0.32),
+    0 0.8cqw 2.4cqw rgba(0, 0, 0, 0.72);
+  color: #ffe4a8;
+  font-size: 4.1cqw;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  line-height: 1.15;
+  text-shadow: 0 0.3cqw 0 #000;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.feedback-toast.bad {
+  border-color: rgba(255, 96, 74, 0.82);
+  color: #ffb4a5;
+  box-shadow:
+    0 0 3cqw rgba(255, 56, 32, 0.38),
+    0 0.8cqw 2.4cqw rgba(0, 0, 0, 0.72);
+}
+.feedback-toast.info,
+.feedback-toast.blocked {
+  border-color: rgba(160, 208, 202, 0.58);
+  color: #d2ebe6;
+  box-shadow:
+    0 0 2.6cqw rgba(100, 190, 178, 0.26),
+    0 0.8cqw 2.4cqw rgba(0, 0, 0, 0.72);
+}
+.feedback-toast.show {
+  animation: toastPop 0.92s cubic-bezier(0.2, 1.15, 0.3, 1) both;
+}
+@keyframes toastPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); }
+  25% { transform: translate(-50%, -50%) scale(1); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(0.98); }
 }
 
 /* ============================================================
@@ -985,15 +1151,15 @@ button:focus-visible {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2.8cqw;
+  gap: 2.15cqw;
 }
 
 .rules-list li {
   position: relative;
   counter-increment: rule;
-  padding-left: 6.3cqw;
-  font-size: 3.15cqw;
-  line-height: 1.62;
+  padding-left: 6.1cqw;
+  font-size: 2.92cqw;
+  line-height: 1.55;
   color: #c7c3b9;
   text-align: left;
 }
@@ -1175,6 +1341,57 @@ button:focus-visible {
   height: 11.6cqw;
 }
 
+.ending-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  width: fit-content;
+  margin: 0 auto 1.5cqw;
+  padding: 1cqw 3.2cqw 1.1cqw;
+  border-radius: 1.2cqw;
+  border: 0.2cqw solid rgba(235, 196, 112, 0.42);
+  background: rgba(0, 0, 0, 0.36);
+  box-shadow: inset 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.5);
+}
+.ending-rank span {
+  font-size: 2.5cqw;
+  letter-spacing: 0.16em;
+  color: #a9a297;
+}
+.ending-rank b {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 7.2cqw;
+  line-height: 1;
+  color: #ffe6a8;
+  text-shadow: 0 0.25cqw 0 #000, 0 0 1.8cqw rgba(255, 190, 80, 0.55);
+}
+.ending-rank b.rank-s {
+  color: #fff5cf;
+  text-shadow: 0 0.25cqw 0 #000, 0 0 2.6cqw rgba(255, 210, 90, 0.95), 0 0 5cqw rgba(255, 150, 40, 0.5);
+}
+.ending-rank b.rank-a { color: #f8d57e; }
+.ending-rank b.rank-b { color: #dfc79f; }
+.ending-rank b.rank-c { color: #b8b0a1; }
+.ending-rank em {
+  font-style: normal;
+  font-size: 3.05cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e9dfc7;
+}
+.ending-substats,
+.result-substats {
+  margin: 0 auto 2cqw;
+  max-width: 94%;
+  font-size: 2.62cqw;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+  color: #9fa6a4;
+}
+.result-substats { margin-bottom: 2.8cqw; }
+
 .ending-arrive {
   display: inline-flex;
   align-items: baseline;
@@ -1285,6 +1502,10 @@ button:focus-visible {
     padding-top: max(2.4cqw, env(safe-area-inset-top, 0px));
     padding-right: max(3cqw, env(safe-area-inset-right, 0px));
   }
+  .combo-badge {
+    top: max(2.4cqw, env(safe-area-inset-top, 0px));
+    left: max(3cqw, env(safe-area-inset-left, 0px));
+  }
   .control-panel {
     bottom: max(1.6cqh, env(safe-area-inset-bottom, 0px));
   }
@@ -1302,6 +1523,10 @@ button:focus-visible {
 
     <!-- ===== 顶部极简栏 ===== -->
     <header id="topbar" class="topbar">
+      <div id="comboBadge" class="combo-badge hidden" aria-live="polite">
+        <span class="combo-x">×<b id="comboCount">0</b></span>
+        <span id="comboLabel" class="combo-label">连续识破</span>
+      </div>
       <button id="soundBtn" class="sound-btn" type="button" aria-label="切换声音开关">
         <span class="sound-wave" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>声音</span><b id="soundState">ON</b>
@@ -1313,6 +1538,15 @@ button:focus-visible {
       <span class="hint-mark" aria-hidden="true"></span>
       <span id="hintText">等人上来，按「关门」继续下降。</span>
     </div>
+
+    <!-- ===== 异常楼层词条 ===== -->
+    <div id="anomalyBadge" class="anomaly-badge hidden" role="status" aria-live="polite">
+      <span class="anomaly-dot" aria-hidden="true"></span>
+      <span id="anomalyText"></span>
+    </div>
+
+    <!-- ===== 极限卡点 / 失误反馈 ===== -->
+    <div id="feedbackToast" class="feedback-toast hidden" role="status" aria-live="polite"></div>
 
     <!-- ===== 底部金属控制面板 ===== -->
     <section id="panel" class="control-panel hidden" aria-label="电梯控制面板">
@@ -1385,9 +1619,12 @@ button:focus-visible {
         <ol class="rules-list">
           <li><b>目标：</b>电梯从 50F 一路降到 01F，最多把 <b>15 名正常人</b> 带到出口大厅。</li>
           <li><b>操作：</b>停靠开门后，正常人会自己走进来。你唯一要做的，是在合适的时机按「关门」（或键盘 <kbd>空格</kbd> / <kbd>Enter</kbd>）。</li>
-          <li><b>辨认：</b>不是每个人都是人。注意脸、走路姿势、帽檐和手里的东西——它们可能混在人群里，紧跟在正常人身后。</li>
-          <li><b>节奏：</b>正常人跨过门槛的瞬间就安全了。立刻关门，可以把紧随其后的“东西”挡在门外。</li>
+          <li><b>辨认：</b>不是每个人都是人。除了脸、走路姿势和手里的东西，还要小心会伪装成上班族或保安的<b>画皮乘客</b>——它走到近处才会现形。</li>
+          <li><b>极限卡点：</b>正常人刚跨进门槛的瞬间就按关门，可以把它身后的怪物挡在门外，并累积<b>连击</b>；提前放走正常人会中断连击。</li>
+          <li><b>异常楼层：</b>门上方会显示本层异常：「黑暗」远处只剩轮廓，「疾行」异常体加速，「门机卡滞」门闭合前段挡不住怪物，「电磁干扰」关门延迟生效，「回响」后面还有第二波。</li>
+          <li><b>惊魂层：</b>40、30、20、10 层会强制停靠，并出现高危组合和异常词条，务必提前准备关门。</li>
           <li><b>警告：</b>满员后不会再多载一人，但怪物依然会进来。门关得够快，它们才只能隔着玻璃看着你。</li>
+          <li><b>评级：</b>抵达 1F 后按获救人数、极限卡点、识破异常和最高连击给出 S、A、B、C 评级。</li>
         </ol>
         <button id="rulesCloseBtn" class="btn-metal btn-small btn-primary" type="button">
           <span class="btn-main">知道了</span>
@@ -1412,6 +1649,7 @@ button:focus-visible {
           </div>
         </div>
         <p id="goDesc" class="result-desc">它跟着你走进了电梯。</p>
+        <p id="goStats" class="result-substats"></p>
         <button id="retryBtn" class="btn-metal btn-primary result-btn" type="button">
           <span class="btn-main">再坐一次</span>
           <span class="btn-sub">RETRY · 50F</span>
@@ -1428,6 +1666,10 @@ button:focus-visible {
         <div class="ending-arrive">抵达楼层 <b>1F</b></div>
         <div class="saved-line">获救的人 <b id="savedCount">0</b> / 15 人</div>
         <div id="savedIcons" class="saved-icons" aria-label="获救人数图标"></div>
+        <div id="endingRank" class="ending-rank" aria-label="本局评级">
+          <span>本局评级</span><b id="rankLetter">C</b><em id="rankName">惊魂乘客</em>
+        </div>
+        <p id="endingStats" class="ending-substats"></p>
         <p id="endingComment" class="ending-comment"></p>
         <button id="againBtn" class="btn-metal btn-primary result-btn" type="button">
           <span class="btn-main">再坐一次</span>
@@ -1501,7 +1743,8 @@ const CONFIG = {
       tallHatGhost:    { height: 1.34, speed: [0.300, 0.330] },
       tentacleGuard:   { height: 1.02, speed: [0.358, 0.392] },
       longArms:        { height: 0.92, speed: [0.265, 0.300], dashAtZ: 0.62, dashSpeed: [0.78, 0.90] },
-      chainsawButcher: { height: 1.20, speed: [0.430, 0.472] }
+      chainsawButcher: { height: 1.20, speed: [0.430, 0.472] },
+      mimicPassenger:  { height: 1.02, speed: [0.342, 0.382], revealZ: 0.54 }
     }
   },
 
@@ -1509,38 +1752,42 @@ const CONFIG = {
   spawn: {
     /* 按楼层分段：从上往下依次取第一个 floor >= minFloor 的档位 */
     bands: [
-      { minFloor: 31, weights: { humans: 50, mixed: 19, monsters: 20, empty: 11 }, twoHumans: 0.28, twoMonsters: 0.00, mixedTwoHumans: 0.08, trapGap: [1.05, 1.45], pureScare: 0.08 },
-      { minFloor: 21, weights: { humans: 43, mixed: 25, monsters: 22, empty: 10 }, twoHumans: 0.32, twoMonsters: 0.08, mixedTwoHumans: 0.12, trapGap: [0.95, 1.32], pureScare: 0.10 },
-      { minFloor: 11, weights: { humans: 36, mixed: 30, monsters: 26, empty: 8 },  twoHumans: 0.35, twoMonsters: 0.16, mixedTwoHumans: 0.20, trapGap: [0.85, 1.18], pureScare: 0.13 },
-      { minFloor: 2,  weights: { humans: 28, mixed: 35, monsters: 30, empty: 7 },  twoHumans: 0.38, twoMonsters: 0.25, mixedTwoHumans: 0.34, trapGap: [0.74, 1.02], pureScare: 0.16 }
+      { minFloor: 31, weights: { humans: 45, mixed: 22, monsters: 22, empty: 11 }, twoHumans: 0.30, threeHumans: 0.10, twoMonsters: 0.03, mixedTwoHumans: 0.12, trapGap: [0.98, 1.36], pureScare: 0.09 },
+      { minFloor: 21, weights: { humans: 37, mixed: 29, monsters: 25, empty: 9 },  twoHumans: 0.34, threeHumans: 0.17, twoMonsters: 0.11, mixedTwoHumans: 0.18, trapGap: [0.88, 1.22], pureScare: 0.11 },
+      { minFloor: 11, weights: { humans: 29, mixed: 34, monsters: 30, empty: 7 },  twoHumans: 0.38, threeHumans: 0.25, twoMonsters: 0.21, mixedTwoHumans: 0.26, trapGap: [0.78, 1.06], pureScare: 0.14 },
+      { minFloor: 2,  weights: { humans: 21, mixed: 39, monsters: 34, empty: 6 },  twoHumans: 0.42, threeHumans: 0.33, twoMonsters: 0.31, mixedTwoHumans: 0.40, trapGap: [0.68, 0.94], pureScare: 0.17 }
     ],
     /* 10F 以下的额外加压：随楼层接近 2F，按 k=0.55→1.0 逐渐生效 */
     belowTenFloor: 10,
     belowTen: {
       weightsAdd: { humans: -3, mixed: 6, monsters: 4, empty: -2 },
-      trapGapScale: 0.84,            // 混合陷阱的尾随间隔更短，更考反应
+      trapGapScale: 0.86,            // 混合陷阱的尾随间隔更短，更考反应
       twoMonstersAdd: 0.14,
       mixedTwoHumansAdd: 0.16,
+      threeHumansAdd: 0.12,
       pureScareAdd: 0.10,
       chainsawWeightAdd: 5,          // 电锯屠夫权重增加
-      farStartRelief: 0.08           // 极少数怪物会晚一点出现（保留反应窗口，不超过 1 即安全）
+      mimicWeightAdd: 4,             // 画皮乘客权重增加
+      farStartRelief: 0.05           // 极少数怪物会晚一点出现（保留反应窗口，不超过 1 即安全）
     },
 
     /* 走近电梯的怪物权重（玻璃女鬼只在关门演出中出现，不参与走廊行走池） */
     monsterWeights: [
-      ['floatingGirl', 16],
-      ['swirlKid', 15],
-      ['zombieOffice', 19],
-      ['tallHatGhost', 16],
-      ['tentacleGuard', 15],
+      ['floatingGirl', 15],
+      ['swirlKid', 14],
+      ['zombieOffice', 18],
+      ['tallHatGhost', 15],
+      ['tentacleGuard', 14],
       ['longArms', 14],
-      ['chainsawButcher', 11]
+      ['chainsawButcher', 11],
+      ['mimicPassenger', 10]
     ],
 
     /* 走位与出现节奏 */
     lanes: {
       humanSingle: [0.06],
       humanDouble: [-0.25, 0.27],
+      humanTriple: [-0.28, 0.02, 0.30],
       mixedHumansOne: [0.22],
       mixedHumansTwo: [-0.06, 0.36],
       mixedMonster: -0.24,
@@ -1552,6 +1799,46 @@ const CONFIG = {
       monsterDelay: 0.36,     // 两只怪物先后出现
       trapMinSpawnDelay: 0.16 // 尾随怪物最早何时从尽头出现
     }
+  },
+
+  /* 异常楼层词条：每层停靠随机出现，楼层越低概率越高 */
+  anomaly: {
+    chanceBands: [
+      { minFloor: 31, chance: 0.18 },
+      { minFloor: 21, chance: 0.28 },
+      { minFloor: 11, chance: 0.38 },
+      { minFloor: 2,  chance: 0.50 }
+    ],
+    types: {
+      blackout: { name: '黑暗楼层', desc: '灯管失灵，远处只剩轮廓', weight: 18, color: '#7fd0c4' },
+      haste:    { name: '疾行异常', desc: '它们变快了，提前按关门', weight: 22, color: '#ff9e5c', speedMul: 1.18 },
+      slowDoor: { name: '门机卡滞', desc: '门闭合前段挡不住怪物', weight: 20, color: '#ffbe62', closeTimeMul: 1.35, holdFraction: 0.38 },
+      delay:    { name: '电磁干扰', desc: '关门指令延迟 0.28 秒生效', weight: 20, color: '#8fb8ff', delay: 0.28 },
+      echo:     { name: '回响楼层', desc: '后面还有第二波，先别关门', weight: 20, color: '#d090ff' }
+    },
+    hardPool: ['haste', 'delay', 'slowDoor', 'echo', 'blackout']
+  },
+
+  /* 难度爬升：楼层越低，异常体移动越快 */
+  difficulty: {
+    monsterSpeedAtTop: 1.04,
+    monsterSpeedAtBottom: 1.14,
+    minTrapGap: 0.62
+  },
+
+  /* 惊魂层：强制停靠、强制异常、强制高危事件 */
+  milestones: [40, 30, 20, 10],
+
+  /* 连击与结算评级 */
+  rank: {
+    s: 132, a: 102, b: 70,
+    names: { S: '传奇司机', A: '老练司机', B: '幸存司机', C: '惊魂乘客' },
+    perfectWindow: 0.24,
+    perfectBonus: 6,
+    blockedBonus: 2,
+    savedBonus: 5,
+    missedPenalty: 3,
+    comboBonus: 2
   },
 
   /* 关门后的门窗惊吓 */
@@ -1651,7 +1938,8 @@ const ASSETS = {
       tallHatGhost: null,
       tentacleGuard: null,
       longArms: null,
-      chainsawButcher: null
+      chainsawButcher: null,
+      mimicPassenger: null
     }
   },
   ui: {
@@ -1756,8 +2044,14 @@ const dom = {
   stage: $('stage'),
   canvas: $('game'),
   topbar: document.querySelector('.topbar'),
+  comboBadge: $('comboBadge'),
+  comboCount: $('comboCount'),
+  comboLabel: $('comboLabel'),
   soundBtn: $('soundBtn'),
   soundState: $('soundState'),
+  anomalyBadge: $('anomalyBadge'),
+  anomalyText: $('anomalyText'),
+  feedbackToast: $('feedbackToast'),
   hintBar: $('hintBar'),
   hintText: $('hintText'),
   panel: $('panel'),
@@ -1773,10 +2067,15 @@ const dom = {
   goFloor: $('goFloor'),
   goPax: $('goPax'),
   goDesc: $('goDesc'),
+  goStats: $('goStats'),
   retryBtn: $('retryBtn'),
   endingScreen: $('endingScreen'),
   savedCount: $('savedCount'),
   savedIcons: $('savedIcons'),
+  endingRank: $('endingRank'),
+  rankLetter: $('rankLetter'),
+  rankName: $('rankName'),
+  endingStats: $('endingStats'),
   endingComment: $('endingComment'),
   againBtn: $('againBtn')
 };
@@ -2365,6 +2664,74 @@ const AudioEngine = {
     og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.11, t + 0.05); og.gain.exponentialRampToValueAtTime(0.0006, t + 0.42);
     o.connect(lp); lp.connect(og); this.out(og, 0.22);
     o.start(t); o.stop(t + 0.46);
+  },
+
+  /* 异常楼层提示：低沉金属摩擦 + 警示音 */
+  anomalyCue(nightmare = false) {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const n = this.noise(t, 0.5);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.7;
+    bp.frequency.setValueAtTime(170, t);
+    bp.frequency.exponentialRampToValueAtTime(nightmare ? 1180 : 860, t + 0.36);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.linearRampToValueAtTime(nightmare ? 0.065 : 0.046, t + 0.16);
+    ng.gain.exponentialRampToValueAtTime(0.0006, t + 0.48);
+    n.connect(bp); bp.connect(ng); this.out(ng, 0.42);
+
+    const o = ctx.createOscillator(); o.type = 'triangle';
+    o.frequency.setValueAtTime(nightmare ? 108 : 146, t);
+    o.frequency.exponentialRampToValueAtTime(nightmare ? 58 : 96, t + 0.42);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.linearRampToValueAtTime(nightmare ? 0.088 : 0.055, t + 0.035);
+    og.gain.exponentialRampToValueAtTime(0.0006, t + 0.46);
+    o.connect(og); this.out(og, 0.34);
+    o.start(t); o.stop(t + 0.5);
+  },
+
+  /* 画皮现形 / 电磁干扰：短促电流故障声 */
+  glitchCue() {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const n = this.noise(t, 0.16);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1250;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.072, t + 0.012);
+    g.gain.setValueAtTime(0.045, t + 0.052);
+    g.gain.exponentialRampToValueAtTime(0.0006, t + 0.15);
+    n.connect(hp); hp.connect(g); this.out(g, 0.12);
+
+    const o = ctx.createOscillator(); o.type = 'square';
+    o.frequency.setValueAtTime(430, t);
+    o.frequency.setValueAtTime(170, t + 0.042);
+    o.frequency.setValueAtTime(650, t + 0.078);
+    o.frequency.exponentialRampToValueAtTime(230, t + 0.145);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.linearRampToValueAtTime(0.034, t + 0.008);
+    og.gain.exponentialRampToValueAtTime(0.0006, t + 0.15);
+    o.connect(og); this.out(og, 0.1);
+    o.start(t); o.stop(t + 0.17);
+  },
+
+  /* 极限卡点 / 识破异常的轻脆反馈，音高随连击升高 */
+  perfectCue(combo = 1, strength = 1) {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const base = 540 + Math.min(8, Math.max(0, combo - 1)) * 34;
+    [base, base * 1.5].forEach((freq, i) => {
+      const st = t + i * 0.045;
+      const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.036 * strength, st + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0006, st + 0.22);
+      o.connect(g); this.out(g, 0.26);
+      o.start(st); o.stop(st + 0.25);
+    });
   },
 
   /* 怪物贴近电梯时的低频重击（进入 EVENT 的威胁提示，不刺耳） */
@@ -5760,6 +6127,56 @@ function drawChainsawButcher(ctx, e, t, p) {
 }
 
 /* =====================================================================
+ *  画皮乘客：伪装成普通上班族 / 保安，走近后突然现形
+ * ===================================================================== */
+function drawMimicPassenger(ctx, e, t, p) {
+  const revealed = (e.reveal == null ? 0 : e.reveal) >= 0.5;
+  const isGuard = e.disguise === 'securityGuard';
+  if (!revealed) {
+    /* 伪装阶段：与正常人一致，只在近距离偶尔出现极轻微的抽搐与黑条 */
+    const twitch = e.z < 0.72 ? Math.max(0, Math.sin(t * 31 + 1.3) - 0.84) * 2.2 : 0;
+    ctx.save();
+    ctx.translate(twitch, 0);
+    if (isGuard) drawSecurityGuard(ctx, e, t, p);
+    else drawOfficeWorker(ctx, e, t, p);
+    ctx.restore();
+    if (e.z < 0.66) {
+      const k = smoothstep(0.66, 0.54, e.z);
+      const blink = Math.sin(t * 47) > 0.72 ? 0.6 : 0.18;
+      ctx.save();
+      ctx.globalAlpha = k * blink;
+      ctx.fillStyle = '#050708';
+      const gy = isGuard ? -161 : -154;
+      ctx.fillRect(-6.4, gy + Math.sin(t * 59) * 0.7, 12.8, 2.1);
+      ctx.restore();
+    }
+    return;
+  }
+  /* 现形阶段：直接露出制服下的真面目 */
+  if (isGuard) {
+    e.revealTent = clamp(e.revealTent == null ? 1 : e.revealTent, 0, 1);
+    drawTentacleGuard(ctx, e, t, p);
+  } else {
+    drawZombieOffice(ctx, e, t, p);
+  }
+  /* 现形瞬间的横向撕裂线 */
+  if ((e.reveal || 0) < 0.96) {
+    const k = 1 - (e.reveal || 0) / 0.96;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(214,238,234,' + (0.58 * k).toFixed(3) + ')';
+    ctx.lineWidth = 0.9;
+    for (let i = 0; i < 4; i++) {
+      const y = -174 + i * 44 + Math.sin(t * 57 + i * 1.7) * 3.4;
+      ctx.beginPath();
+      ctx.moveTo(-22 - i * 5, y);
+      ctx.lineTo(22 + i * 5, y + 2.2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+/* =====================================================================
  *  角色外观分发表 & 实体贴地绘制
  * ===================================================================== */
 const HUMAN_DRAWERS = {
@@ -5778,7 +6195,8 @@ const MONSTER_DRAWERS = {
   tallHatGhost: drawTallHatGhost,
   tentacleGuard: drawTentacleGuard,
   longArms: drawLongArms,
-  chainsawButcher: drawChainsawButcher
+  chainsawButcher: drawChainsawButcher,
+  mimicPassenger: drawMimicPassenger
 };
 
 function corridorX(lane, z) { return 270 + lane * lerp(112, 40, z); }
@@ -5834,6 +6252,13 @@ function drawEntity(ctx, e, t) {
   /* 跳跃/漂浮的轻微离地 */
   if (e.role === 'monster' && (e.type === 'tallHatGhost' || e.type === 'longArms')) {
     shadowAlpha = 0.44; shadowSpread = e.type === 'longArms' ? 1.6 : 1.05;
+  }
+  /* 黑暗楼层：远处的角色逐渐隐入黑暗，只剩模糊轮廓 */
+  if (e.state === 'active' && game.modifier && game.modifier.type === 'blackout'
+      && (game.state === 'EVENT' || game.state === 'CLOSING')) {
+    const dk = smoothstep(0.50, 0.92, z);
+    alpha *= 1 - dk * 0.82;
+    shadowAlpha *= 1 - dk * 0.7;
   }
 
   if (alpha > 0.02) drawGroundShadow(ctx, x, corridorFloorY(z) + extraY * 0.2, s * 0.95, shadowAlpha, shadowSpread);
@@ -7071,7 +7496,8 @@ const GAMEOVER_DESC = {
   tallHatGhost: '宽帽檐压下来，长发遮住了你的眼睛。',
   tentacleGuard: '帽檐下的触手，缠住了你的脖子。',
   longArms: '那双手，比门缝合上的速度更快。',
-  chainsawButcher: '电锯的轰鸣，在轿厢里戛然而止。'
+  chainsawButcher: '电锯的轰鸣，在轿厢里戛然而止。',
+  mimicPassenger: '它穿着和乘客一样的衣服，可那张脸在门槛前裂开了。'
 };
 
 /* 当前这一局的全部运行时数据 */
@@ -7116,6 +7542,18 @@ const game = {
   chainMode: 'none',
   shaftSpeed: 1,
   tickPulse: 0,
+  modifier: null,
+  nextModifier: null,
+  lastModifierType: null,
+  pendingClose: 0,
+  closeLockAt: 0,
+  closeTime: CONFIG.door.closeTime,
+  toast: null,
+  combo: 0,
+  bestCombo: 0,
+  lastBoardAt: -10,
+  lastRank: null,
+  stats: { perfect: 0, missed: 0, blocked: 0, scares: 0, anomalies: 0, nightmareStops: 0 },
   audioLog: [],
   debug: { godMode: false, autoFloor: null }
 };
@@ -7138,10 +7576,61 @@ function getBelowTenK(floor) {
   return clamp(0.55 + 0.45 * clamp((startF - floor) / span), 0.55, 1);
 }
 
+/* 还在伪装期、远看像正常人的异常体：提示条不会提前识破它们 */
+function isMonsterDisguised(e) {
+  if (e.role !== 'monster') return false;
+  if (e.type === 'mimicPassenger') return (e.reveal || 0) < 0.5;
+  if (e.type === 'swirlKid') return (e.reveal || 0) < 0.35;
+  if (e.type === 'tentacleGuard') return (e.revealTent || 0) < 0.35;
+  if (e.type === 'floatingGirl') return !e.floated && e.z > CONFIG.actors.monster.floatingGirl.triggerZ;
+  return false;
+}
+
+/* 当前楼层的异常词条概率 */
+function getAnomalyChance(floor) {
+  const bands = CONFIG.anomaly.chanceBands;
+  for (const b of bands) if (floor >= b.minFloor) return b.chance;
+  return 0;
+}
+
+/* 随楼层降低而加快的异常体速度倍率 */
+function getMonsterSpeedRamp(floor) {
+  const span = Math.max(1, CONFIG.startFloor - CONFIG.exitFloor - 1);
+  const prog = clamp((CONFIG.startFloor - floor) / span, 0, 1);
+  return lerp(CONFIG.difficulty.monsterSpeedAtTop, CONFIG.difficulty.monsterSpeedAtBottom, prog);
+}
+
+function isMilestoneFloor(floor) {
+  return CONFIG.milestones.indexOf(floor) >= 0;
+}
+
+function makeModifier(type, nightmare) {
+  const def = CONFIG.anomaly.types[type];
+  if (!def) return null;
+  return { type, name: def.name, desc: def.desc, color: def.color, nightmare: !!nightmare };
+}
+
+/* 为下一站抽取异常词条；惊魂层必定带词条且优先高危 */
+function rollModifier(floor, forceHard) {
+  if (floor <= CONFIG.exitFloor) return null;
+  const nightmare = !!forceHard || isMilestoneFloor(floor);
+  if (!nightmare && Math.random() >= getAnomalyChance(floor)) return null;
+  const defs = CONFIG.anomaly.types;
+  let pool = (nightmare && Math.random() < 0.75) ? CONFIG.anomaly.hardPool.slice() : Object.keys(defs);
+  if (game.lastModifierType) {
+    const filtered = pool.filter(t => t !== game.lastModifierType);
+    if (filtered.length) pool = filtered;
+  }
+  const type = pickWeighted(pool.map(t => [t, defs[t].weight || 10]));
+  game.lastModifierType = type;
+  return makeModifier(type, nightmare);
+}
+
 function pickMonsterType(belowK) {
   const list = CONFIG.spawn.monsterWeights.map(([type, w]) => {
     let weight = w;
     if (belowK > 0 && type === 'chainsawButcher') weight += CONFIG.spawn.belowTen.chainsawWeightAdd * belowK;
+    if (belowK > 0 && type === 'mimicPassenger') weight += CONFIG.spawn.belowTen.mimicWeightAdd * belowK;
     return [type, weight];
   });
   return pickWeighted(list);
@@ -7178,7 +7667,10 @@ function generateEvent(floor) {
       weights[key] = Math.max(0, (weights[key] || 0) + bt.weightsAdd[key] * k);
     }
   }
-  const kind = pickWeighted([['humans', weights.humans], ['mixed', weights.mixed], ['monsters', weights.monsters], ['empty', weights.empty]]);
+  const night = isMilestoneFloor(floor);
+  const kind = night
+    ? (Math.random() < 0.58 ? 'mixed' : 'monsters')
+    : pickWeighted([['humans', weights.humans], ['mixed', weights.mixed], ['monsters', weights.monsters], ['empty', weights.empty]]);
   const plan = [];
   const L = S.lanes;
 
@@ -7193,27 +7685,31 @@ function generateEvent(floor) {
   };
 
   if (kind === 'humans') {
-    const two = Math.random() < band.twoHumans;
-    if (!two) addHuman(L.humanSingle[0], 0);
-    else {
+    const tripleChance = band.threeHumans + (k > 0 ? bt.threeHumansAdd * k : 0);
+    if (Math.random() < tripleChance) {
+      for (let i = 0; i < 3; i++) addHuman(L.humanTriple[i], i * S.stagger.humanDelay);
+    } else if (Math.random() < band.twoHumans) {
       addHuman(L.humanDouble[0], 0);
       addHuman(L.humanDouble[1], S.stagger.humanDelay);
+    } else {
+      addHuman(L.humanSingle[0], 0);
     }
   } else if (kind === 'monsters') {
     const twoChance = band.twoMonsters + (k > 0 ? bt.twoMonstersAdd * k : 0);
-    const count = Math.random() < twoChance ? 2 : 1;
+    const count = night ? 2 : (Math.random() < twoChance ? 2 : 1);
     if (count === 1) {
       addMonster(pickMonsterType(k), L.monsterSingle[0], 0);
     } else {
       const t1 = pickMonsterType(k);
       let t2 = pickMonsterType(k);
-      for (let tries = 0; tries < 4 && t2 === t1; tries++) t2 = pickMonsterType(k);
+      for (let tries = 0; tries < 5 && t2 === t1; tries++) t2 = pickMonsterType(k);
+      if (night && t1 === 'floatingGirl' && t2 === 'floatingGirl') t2 = 'zombieOffice';
       addMonster(t1, L.monsterDouble[0], 0);
       addMonster(t2, L.monsterDouble[1], S.stagger.monsterDelay);
     }
   } else if (kind === 'mixed') {
     const twoChance = band.mixedTwoHumans + (k > 0 ? bt.mixedTwoHumansAdd * k : 0);
-    const hCount = Math.random() < twoChance ? 2 : 1;
+    const hCount = (night || Math.random() < twoChance) ? 2 : 1;
     const humanSpecs = [];
     let lastArrive = 0;
     for (let i = 0; i < hCount; i++) {
@@ -7227,7 +7723,13 @@ function generateEvent(floor) {
     /* 尾随怪物：比最后一名人类晚 trapGap 秒抵达门槛 */
     let trapGap = randRange(band.trapGap[0], band.trapGap[1]);
     if (k > 0) trapGap *= lerp(1, bt.trapGapScale, k);
-    const mType = pickMonsterType(k);
+    if (night) trapGap *= 0.88;
+    const hasteMul = (game.modifier && game.modifier.type === 'haste') ? CONFIG.anomaly.types.haste.speedMul : 1;
+    const effMul = getMonsterSpeedRamp(floor) * hasteMul;
+    trapGap = Math.max(trapGap, CONFIG.difficulty.minTrapGap * effMul);
+    let mType = pickMonsterType(k);
+    for (let tries = 0; night && mType === 'floatingGirl' && tries < 5; tries++) mType = pickMonsterType(k);
+    if (night && mType === 'floatingGirl') mType = 'zombieOffice';
     const mCfg = CONFIG.actors.monster[mType];
     const mSpeed = randRange(mCfg.speed[0], mCfg.speed[1]);
     const travel = estimateTravelTime(mType, mSpeed);
@@ -7240,6 +7742,31 @@ function generateEvent(floor) {
     if (k > 0 && Math.random() < 0.45) spawnAt += bt.farStartRelief * k * Math.random();
     plan.push({ role: 'monster', type: mType, lane: jitterLane(L.mixedMonster, 0.025), spawnAt, speed: mSpeed });
   }
+  /* 回响楼层：第一波之后再追加第二波（可能先来一个正常人，再跟一只怪物） */
+  if (game.modifier && game.modifier.type === 'echo' && plan.length > 0) {
+    let baseArrive = 0;
+    for (const p of plan) {
+      const travel = p.role === 'human' ? 1 / p.speed : estimateTravelTime(p.type, p.speed);
+      baseArrive = Math.max(baseArrive, (p.spawnAt || 0) + travel);
+    }
+    const effMul = getMonsterSpeedRamp(floor) * ((game.modifier && game.modifier.type === 'haste') ? CONFIG.anomaly.types.haste.speedMul : 1);
+    let nextArrive = baseArrive;
+    if (Math.random() < 0.50 && game.passengers < CONFIG.maxPassengers) {
+      const hType = pick(HUMAN_TYPE_LIST);
+      const hCfg = CONFIG.actors.human[hType];
+      const hSpeed = randRange(hCfg.speed[0], hCfg.speed[1]);
+      nextArrive = baseArrive + 0.55;
+      plan.push({ role: 'human', type: hType, lane: jitterLane(0.06), spawnAt: Math.max(0.30, nextArrive - 1 / hSpeed), speed: hSpeed });
+    }
+    let emType = pickMonsterType(k);
+    for (let tries = 0; emType === 'floatingGirl' && tries < 5; tries++) emType = pickMonsterType(k);
+    if (emType === 'floatingGirl') emType = 'zombieOffice';
+    const emCfg = CONFIG.actors.monster[emType];
+    const emSpeed = randRange(emCfg.speed[0], emCfg.speed[1]);
+    const emTravel = estimateTravelTime(emType, emSpeed) / Math.max(0.5, effMul);
+    nextArrive += 0.72 + Math.random() * 0.16;
+    plan.push({ role: 'monster', type: emType, lane: jitterLane(0.24), spawnAt: Math.max(0.45, nextArrive - emTravel), speed: emSpeed });
+  }
   /* kind === 'empty' 时不生成任何角色 */
   plan.sort((a, b) => a.spawnAt - b.spawnAt);
   return plan;
@@ -7250,7 +7777,12 @@ function generateEvent(floor) {
  * ===================================================================== */
 function makeEntity(spec) {
   const cfg = spec.role === 'human' ? CONFIG.actors.human[spec.type] : CONFIG.actors.monster[spec.type];
-  const speed = spec.speed || randRange(cfg.speed[0], cfg.speed[1]);
+  let speed = spec.speed || randRange(cfg.speed[0], cfg.speed[1]);
+  if (spec.role === 'monster') {
+    speed *= getMonsterSpeedRamp(game.floor);
+    if (game.modifier && game.modifier.type === 'haste') speed *= CONFIG.anomaly.types.haste.speedMul;
+  }
+  const disguise = spec.type === 'mimicPassenger' ? (spec.disguise || pick(['officeWorker', 'securityGuard'])) : null;
   return {
     id: ++game.nextEntityId,
     role: spec.role,
@@ -7266,6 +7798,8 @@ function makeEntity(spec) {
     rise: 0,
     reveal: 0,
     revealTent: 0,
+    disguise,
+    mimicRevealedCue: false,
     lunge: false,
     dashing: false,
     dashAnim: 0,
@@ -7329,13 +7863,28 @@ function updateEntities(dt) {
     if (e.role === 'monster') {
       const cfg = CONFIG.actors.monster[e.type];
 
-      /* 关门期间：门外的怪物会被迅速合拢的门扇挡住，不再前进也无法跨过门槛。
-       * 这样正常人到门槛的瞬间玩家按下关门，就能把紧随其后的怪物卡在门外。 */
+      /* 关门期间：普通楼层怪物会被立刻锁在门外；
+       * 门机卡滞楼层在门闭合前段（closeT < closeLockAt）仍会继续逼近，甚至挤进门。 */
       if (st === 'CLOSING') {
+        const holdOpen = game.closeLockAt > 0 && game.closeT < game.closeLockAt;
         if (e.type === 'floatingGirl' && !e.floated && e.z <= 0.96) triggerFloatingGirl(e, true);
-        e.locked = true;
-        e.speed = 0;
-        continue;
+        if (!holdOpen) {
+          e.locked = true;
+          e.speed = 0;
+          continue;
+        }
+      }
+
+      /* 画皮乘客：伪装成上班族 / 保安，走到近处才现形 */
+      if (e.type === 'mimicPassenger') {
+        const mCfg = CONFIG.actors.monster.mimicPassenger;
+        e.reveal = smoothstep(mCfg.revealZ + 0.04, mCfg.revealZ - 0.08, e.z);
+        e.revealTent = e.reveal;
+        if (!e.mimicRevealedCue && e.z <= mCfg.revealZ) {
+          e.mimicRevealedCue = true;
+          AudioEngine.glitchCue();
+          game.shake = Math.max(game.shake, 1.6);
+        }
       }
 
       /* 悬浮异变女孩：走到一半（或关门瞬间）双脚离地，升向天花板 */
@@ -7392,6 +7941,7 @@ function updateEntities(dt) {
             game.passengers++;
             game.savedTypes.push(e.type);
             game.passengersBumpAt = game.time;
+            game.lastBoardAt = game.time;
             AudioEngine.passengerChime();
             AudioEngine.softStep();
             if (game.passengers >= CONFIG.maxPassengers) {
@@ -7415,8 +7965,9 @@ function updateEntities(dt) {
           }
         }
       } else {
-        /* 怪物跨过门槛（关门期间怪物已在上面被锁住，这里只处理 EVENT 停留太久的情况） */
-        const canEnter = st === 'EVENT';
+        /* 怪物跨过门槛：普通关门会立刻锁住怪物；门机卡滞时闭合前段仍可能被挤进来 */
+        const holdOpen = st === 'CLOSING' && game.closeLockAt > 0 && game.closeT < game.closeLockAt;
+        const canEnter = st === 'EVENT' || holdOpen;
         if (canEnter && !game.debug.godMode) {
           e.state = 'entering';
           e.enterT = 0;
@@ -7514,6 +8065,18 @@ function resetRunState() {
   game.floorJoltAt = -10;
   game.lastCloseAt = -10;
   game.gameoverTriggered = false;
+  game.modifier = null;
+  game.nextModifier = null;
+  game.lastModifierType = null;
+  game.pendingClose = 0;
+  game.closeLockAt = 0;
+  game.closeTime = CONFIG.door.closeTime;
+  game.toast = null;
+  game.combo = 0;
+  game.bestCombo = 0;
+  game.lastBoardAt = -10;
+  game.lastRank = null;
+  game.stats = { perfect: 0, missed: 0, blocked: 0, scares: 0, anomalies: 0, nightmareStops: 0 };
   game.audioLog = [];
 }
 
@@ -7558,14 +8121,31 @@ function beginDescent() {
   setChainMode('none');
 
   let gap;
+  let autoStop = false;
   if (game.debug.autoFloor != null && game.debug.autoFloor < game.floor && game.debug.autoFloor >= CONFIG.exitFloor) {
     gap = game.floor - game.debug.autoFloor;
+    autoStop = true;
   } else {
     const gc = game.floor <= CONFIG.stopGap.belowTenAtOrUnder ? CONFIG.stopGap.belowTen : CONFIG.stopGap.normal;
     gap = randInt(gc[0], gc[1]);
   }
   gap = Math.max(1, Math.min(gap, game.floor - CONFIG.exitFloor));
-  const nextStop = game.floor - gap;
+  let nextStop = game.floor - gap;
+  /* 惊魂层强制停靠：即使随机步长跨过，也会被拉回惊魂层 */
+  if (!autoStop) {
+    for (const m of CONFIG.milestones) {
+      if (m < game.floor && m >= nextStop && m > CONFIG.exitFloor) {
+        nextStop = m;
+        gap = game.floor - m;
+        break;
+      }
+    }
+  }
+  game.nextModifier = autoStop ? null : rollModifier(nextStop, false);
+  game.pendingClose = 0;
+  game.closeLockAt = 0;
+  game.closeTime = CONFIG.door.closeTime;
+  game.lastBoardAt = -10;
   const duration = Math.max(0.7, CONFIG.descent.baseTime + CONFIG.descent.timePerFloor * gap + randRange(-CONFIG.descent.jitter, CONFIG.descent.jitter));
   const tickTimes = [];
   for (let i = 0; i < gap; i++) tickTimes.push(duration * (0.20 + 0.60 * (i / gap)));
@@ -7594,6 +8174,16 @@ function startOpening() {
   game.entities = [];
   game.lockedOut = false;
   game.scare = null;
+  game.modifier = game.nextModifier || null;
+  game.nextModifier = null;
+  game.pendingClose = 0;
+  game.closeLockAt = 0;
+  game.lastBoardAt = -10;
+  if (game.modifier) {
+    game.stats.anomalies++;
+    if (game.modifier.nightmare) game.stats.nightmareStops++;
+    AudioEngine.anomalyCue(!!game.modifier.nightmare);
+  }
   game.corridor = pickCorridorForFloor();
   game.prevCorridor = game.corridor;
   game.corridorChangedAt = game.time;
@@ -7615,13 +8205,45 @@ function enterEvent() {
   game.threatNearDone = false;
 }
 
-function requestClose() {
-  if (game.debug && game.debug.forceAllowClose && (game.state === 'EVENT' || game.state === 'OPENING')) {
-    /* 调试用入口，由外部显式开启 */
-  }
-  if (game.state !== 'EVENT' && !(game.state === 'OPENING' && game.openT >= 0.78)) return false;
-  if (game.state === 'OPENING' && game.openT < 0.78) return false;
+function setToast(text, kind = 'info', dur = 1.35) {
+  game.toast = { text, kind, at: game.time, dur };
+}
 
+/* 根据按关门瞬间的场面结算极限卡点 / 失误 / 识破异常，并维护连击 */
+function evaluateClosePerformance() {
+  const R = CONFIG.rank;
+  const activeHumans = game.entities.filter(e => e.role === 'human' && e.state === 'active' && !e.refused);
+  const pendingHumans = game.entities.filter(e => e.role === 'human' && e.state === 'pending');
+  const boarding = game.entities.some(e => e.role === 'human' && e.state === 'boarding');
+  const activeMonsters = game.entities.filter(e => e.role === 'monster' && e.state === 'active');
+  const justBoarded = game.lastBoardAt > -5 && (game.time - game.lastBoardAt) <= R.perfectWindow;
+  if (activeHumans.length > 0 || pendingHumans.length > 0) {
+    const lost = activeHumans.length + pendingHumans.length;
+    game.stats.missed += lost;
+    const hadCombo = game.combo;
+    game.combo = 0;
+    setToast(hadCombo >= 2 ? '放走了 ' + lost + ' 人！连击中断' : '放走了 ' + lost + ' 人！', 'bad', 1.45);
+    game.shake = Math.max(game.shake, 1.2);
+  } else if (boarding || justBoarded) {
+    game.combo++;
+    game.bestCombo = Math.max(game.bestCombo, game.combo);
+    game.stats.perfect++;
+    setToast('极限卡点！连击 ×' + game.combo, 'perfect', 1.3);
+    AudioEngine.perfectCue(game.combo, 1);
+  } else if (activeMonsters.length > 0) {
+    game.combo++;
+    game.bestCombo = Math.max(game.bestCombo, game.combo);
+    game.stats.blocked++;
+    setToast('识破异常！连击 ×' + game.combo, 'blocked', 1.25);
+    AudioEngine.perfectCue(game.combo, 0.8);
+  }
+}
+
+function executeClose() {
+  if (game.state !== 'EVENT' && !(game.state === 'OPENING' && game.openT >= 0.78)) return false;
+  const mod = game.modifier;
+  const slow = !!(mod && mod.type === 'slowDoor');
+  game.pendingClose = 0;
   game.state = 'CLOSING';
   game.stateT = 0;
   game.closeT = 0;
@@ -7630,6 +8252,10 @@ function requestClose() {
   game.urgent = false;
   game.hint = '门正在关闭。';
   game.hintDanger = false; game.hintKey = 'closing';
+  game.closeTime = CONFIG.door.closeTime * (slow ? CONFIG.anomaly.types.slowDoor.closeTimeMul : 1);
+  game.closeLockAt = slow ? CONFIG.anomaly.types.slowDoor.holdFraction : 0;
+
+  evaluateClosePerformance();
 
   /* 还没从走廊尽头出现的角色：已经来不及了 */
   for (const e of game.entities) {
@@ -7642,14 +8268,35 @@ function requestClose() {
   /* 如果是在开门途中提前关门，这一层直接作废 */
   game.eventPlan = [];
   AudioEngine.click();
-  AudioEngine.doorClose(CONFIG.door.closeTime);
+  AudioEngine.doorClose(game.closeTime);
   game.shake = Math.max(game.shake, 0.9);
   return true;
+}
+
+function requestClose(opts) {
+  const bypassDelay = !!(opts && opts.force);
+  if (game.state !== 'EVENT' && !(game.state === 'OPENING' && game.openT >= 0.78)) return false;
+  if (game.state === 'OPENING' && game.openT < 0.78) return false;
+  if (game.pendingClose > 0) return false;
+  const mod = game.modifier;
+  if (mod && mod.type === 'delay' && !bypassDelay) {
+    game.pendingClose = CONFIG.anomaly.types.delay.delay;
+    game.canClose = false;
+    game.urgent = false;
+    game.hint = '电磁干扰：关门指令延迟生效。';
+    game.hintDanger = true; game.hintKey = 'event-delay|' + game.hint;
+    AudioEngine.click(0.85);
+    AudioEngine.glitchCue();
+    return true;
+  }
+  return executeClose();
 }
 
 function finishClosing() {
   game.closeT = 1;
   game.doorGap = 0;
+  game.closeLockAt = 0;
+  game.pendingClose = 0;
   if (game.gameoverTriggered) return;
   const choice = chooseDoorScare();
   if (choice) {
@@ -7716,6 +8363,9 @@ function startDoorScare(choice) {
   const dur = SC.durations[type] || 2.6;
   game.state = 'DOOR_SCARE';
   game.stateT = 0;
+  game.closeLockAt = 0;
+  game.pendingClose = 0;
+  game.stats.scares++;
   game.scare = {
     type,
     side: choice.side || pick(SC.glassSides),
@@ -7790,7 +8440,11 @@ function triggerJumpscare(e) {
   game.hint = '';
   game.hintDanger = false; game.hintKey = 'gameover';
   game.gameoverTriggered = true;
-  game.jumpscare = { type: e.type, entity: e, shown: false, k: 0 };
+  game.pendingClose = 0;
+  game.closeLockAt = 0;
+  let scareType = e.type;
+  if (e.type === 'mimicPassenger') scareType = e.disguise === 'securityGuard' ? 'tentacleGuard' : 'zombieOffice';
+  game.jumpscare = { type: scareType, sourceType: e.type, entity: e, shown: false, k: 0 };
   game.flashRed = 1;
   game.flashWhite = 0.3;
   game.shake = CONFIG.scare.jumpscareShake;
@@ -7807,7 +8461,11 @@ function showGameoverScreen() {
   js.shown = true;
   dom.goFloor.textContent = fmtFloor(game.floor);
   dom.goPax.textContent = String(game.passengers);
-  dom.goDesc.textContent = GAMEOVER_DESC[js.type] || '它跟着你走进了电梯。';
+  dom.goDesc.textContent = GAMEOVER_DESC[js.sourceType] || GAMEOVER_DESC[js.type] || '它跟着你走进了电梯。';
+  const gs = game.stats || { perfect: 0, blocked: 0 };
+  dom.goStats.textContent = (gs.perfect + gs.blocked + game.bestCombo) > 0
+    ? '极限卡点 ' + gs.perfect + ' 次 · 识破异常 ' + gs.blocked + ' 次 · 最高连击 ×' + game.bestCombo
+    : '本局还没拿到卡点，下一局试着贴着门槛关门。';
   dom.gameoverScreen.classList.remove('hidden');
 }
 
@@ -7828,6 +8486,11 @@ function startEnding() {
   game.state = 'ENDING';
   game.stateT = 0;
   game.floor = CONFIG.exitFloor;
+  game.modifier = null;
+  game.nextModifier = null;
+  game.pendingClose = 0;
+  game.closeLockAt = 0;
+  game.toast = null;
   game.corridor = 'lobby';
   game.prevCorridor = 'lobby';
   game.corridorChangedAt = game.time;
@@ -7948,6 +8611,25 @@ function showEndingResult() {
     html += `<svg class="${cls}" viewBox="0 0 24 32" aria-hidden="true" style="animation-delay:${(i * 0.035).toFixed(3)}s"><circle cx="12" cy="5.6" r="4.1"/><path d="M4.8 30.2c0-7.4 2.6-13.2 7.2-13.2s7.2 5.8 7.2 13.2z"/></svg>`;
   }
   dom.savedIcons.innerHTML = html;
+  /* 评级：获救人数 + 极限卡点 + 识破异常 + 最高连击 - 放走乘客 */
+  const R = CONFIG.rank;
+  const st = game.stats || { perfect: 0, missed: 0, blocked: 0, scares: 0 };
+  const score = saved * R.savedBonus + st.perfect * R.perfectBonus + st.blocked * R.blockedBonus
+    + game.bestCombo * R.comboBonus - st.missed * R.missedPenalty;
+  let letter = 'C';
+  if (score >= R.s && saved >= 11) letter = 'S';
+  else if (score >= R.a) letter = 'A';
+  else if (score >= R.b) letter = 'B';
+  const rankName = R.names[letter];
+  game.lastRank = { letter, name: rankName, score, saved };
+  if (dom.rankLetter) {
+    dom.rankLetter.textContent = letter;
+    dom.rankLetter.className = 'rank-' + letter.toLowerCase();
+  }
+  if (dom.rankName) dom.rankName.textContent = rankName;
+  if (dom.endingStats) {
+    dom.endingStats.textContent = '极限卡点 ' + st.perfect + ' 次 · 识破异常 ' + st.blocked + ' 次 · 最高连击 ×' + game.bestCombo + ' · 综合得分 ' + score;
+  }
   let comment = CONFIG.ending.savedComment[CONFIG.ending.savedComment.length - 1][1];
   for (const [need, text] of CONFIG.ending.savedComment) {
     if (saved >= need) { comment = text; break; }
@@ -7985,6 +8667,11 @@ function refreshHintsAndThreat() {
   if (st === 'DESCENDING') {
     hint = '电梯下行中。';
     threat = 0.04;
+    if (game.nextModifier && game.nextModifier.nightmare) {
+      hint = '下一站是惊魂层，做好准备。';
+      danger = true;
+      key = 'desc-nightmare';
+    }
   } else if (st === 'OPENING') {
     game.canClose = game.openT >= 0.78;
     hint = game.canClose ? '停靠中，按「关门」可继续下降。' : '电梯门正在打开。';
@@ -7993,10 +8680,13 @@ function refreshHintsAndThreat() {
     game.canClose = true;
     const active = game.entities.filter(e => e.state === 'active');
     const pending = game.entities.filter(e => e.state === 'pending');
-    const monsters = active.filter(e => e.role === 'monster');
+    const monsters = active.filter(e => e.role === 'monster' && !isMonsterDisguised(e));
+    const disguisedActive = active.filter(e => e.role === 'monster' && isMonsterDisguised(e));
     const humans = active.filter(e => e.role === 'human' && !e.refused);
+    const humanLike = humans.length + disguisedActive.length;
     const blocked = active.filter(e => e.role === 'human' && e.refused);
     const full = game.passengers >= CONFIG.maxPassengers;
+    const echoPending = !!(game.modifier && game.modifier.type === 'echo') && pending.length > 0;
 
     if (monsters.length) {
       const nonFloat = monsters.filter(e => !(e.type === 'floatingGirl' && e.floated));
@@ -8020,7 +8710,7 @@ function refreshHintsAndThreat() {
         } else if (urgent) {
           hint = '快关门！';
           key = 'event-run';
-        } else if (humans.length > 0) {
+        } else if (humanLike > 0) {
           hint = '只让人类上来。';
           key = 'event-mixed';
         } else {
@@ -8029,11 +8719,14 @@ function refreshHintsAndThreat() {
           key = 'event-monster';
         }
       }
-    } else if (humans.length > 0) {
+    } else if (humanLike > 0) {
       threat = 0.10;
       if (full) {
         hint = '已满员！别让任何东西进来，按「关门」下降。';
         key = 'event-full';
+      } else if (echoPending) {
+        hint = '后面还有第二波，先别关门！';
+        key = 'event-echo-wait';
       } else if (pending.length > 0) {
         hint = '等人上来，按「关门」继续下降。';
         key = 'event-wait';
@@ -8042,9 +8735,15 @@ function refreshHintsAndThreat() {
         key = 'event-human';
       }
     } else if (pending.length > 0) {
-      hint = '等人上来，按「关门」继续下降。';
-      threat = 0.12;
-      key = 'event-pending';
+      if (echoPending) {
+        hint = '后面还有第二波，先别关门！';
+        threat = 0.14;
+        key = 'event-echo-wait';
+      } else {
+        hint = '等人上来，按「关门」继续下降。';
+        threat = 0.12;
+        key = 'event-pending';
+      }
     } else {
       threat = 0.05;
       if (game.planWasEmpty) {
@@ -8075,6 +8774,11 @@ function refreshHintsAndThreat() {
     } else {
       threat = 0.12;
     }
+    if (game.closeLockAt > 0 && game.closeT < game.closeLockAt) {
+      hint = '门机卡滞！它还在靠近！';
+      danger = true;
+      key = 'closing-jam';
+    }
   } else if (st === 'DOOR_SCARE') {
     game.canClose = false;
     hint = '别出声。';
@@ -8088,6 +8792,14 @@ function refreshHintsAndThreat() {
     game.canClose = false;
     hint = '';
     threat = 0;
+  }
+
+  if (game.pendingClose > 0 && (st === 'EVENT' || st === 'OPENING')) {
+    game.canClose = false;
+    urgent = false;
+    danger = true;
+    hint = '电磁干扰：关门指令延迟生效。';
+    key = 'event-delay';
   }
 
   game.hint = hint;
@@ -8165,6 +8877,14 @@ function updateGame(dt) {
     case 'OPENING': {
       game.openT = clamp(game.openT + dt / game.openTime, 0, 1);
       game.doorGap = easeOutCubic(game.openT);
+      if (game.pendingClose > 0) {
+        game.pendingClose -= dt;
+        if (game.pendingClose <= 0 && game.openT >= 0.78) {
+          game.pendingClose = 0;
+          executeClose();
+          break;
+        }
+      }
       if (game.openT >= 1) {
         game.doorGap = 1;
         enterEvent();
@@ -8172,6 +8892,14 @@ function updateGame(dt) {
       break;
     }
     case 'EVENT': {
+      if (game.pendingClose > 0) {
+        game.pendingClose -= dt;
+        if (game.pendingClose <= 0) {
+          game.pendingClose = 0;
+          executeClose();
+          break;
+        }
+      }
       const ok = updateEntities(dt);
       if (ok) {
         /* 电锯屠夫还在走廊里逼近：低频轰鸣“远处”模式 */
@@ -8181,7 +8909,8 @@ function updateGame(dt) {
       break;
     }
     case 'CLOSING': {
-      game.closeT = Math.min(1, game.closeT + dt / CONFIG.door.closeTime);
+      const closeDur = game.closeTime || CONFIG.door.closeTime;
+      game.closeT = Math.min(1, game.closeT + dt / closeDur);
       game.doorGap = Math.pow(1 - clamp(game.closeT), 1.55);
       const ok = updateEntities(dt);
       if (!ok || game.state !== 'CLOSING') break;
@@ -8246,7 +8975,10 @@ const hudCache = {
   panelDanger: null,
   readyEver: null,
   topHidden: null,
-  panelHidden: null
+  panelHidden: null,
+  comboKey: null,
+  anomalyKey: null,
+  toastKey: null
 };
 
 /* =====================================================================
@@ -8853,6 +9585,16 @@ function drawSceneForFrame(t) {
       else drawEntity(ctx, e, t);
     }
     drawCorridorFx(ctx, type, t, st, game);
+    if (game.modifier && game.modifier.type === 'blackout'
+        && (st === 'OPENING' || st === 'EVENT' || st === 'CLOSING')) {
+      const darkG = ctx.createLinearGradient(0, portal.y, 0, portal.y + portal.h);
+      darkG.addColorStop(0, 'rgba(0,2,4,0.9)');
+      darkG.addColorStop(0.42, 'rgba(0,2,4,0.64)');
+      darkG.addColorStop(0.78, 'rgba(0,2,4,0.2)');
+      darkG.addColorStop(1, 'rgba(0,2,4,0.04)');
+      ctx.fillStyle = darkG;
+      ctx.fillRect(portal.x, portal.y, portal.w, portal.h);
+    }
   }
   ctx.restore();
 }
@@ -9034,6 +9776,16 @@ function applyPostFx(ctx, t) {
     ctx.fillRect(0, 0, 540, 960);
   }
 
+  /* 电磁干扰：关门指令延迟时的横向电流噪纹 */
+  if (game.pendingClose > 0) {
+    for (let i = 0; i < 5; i++) {
+      const gy = (Math.sin(t * 91 + i * 2.7) * 0.5 + 0.5) * 900 + 40;
+      const gh = 2 + (i % 3) * 2.5;
+      ctx.fillStyle = i % 2 ? 'rgba(150,205,255,0.09)' : 'rgba(255,255,255,0.05)';
+      ctx.fillRect(0, gy, 540, gh);
+    }
+  }
+
   /* 低像素颗粒噪点：5 帧轮播，逐帧随机偏移 */
   if (R.grain.length) {
     const gi = Math.floor(t * 17) % R.grain.length;
@@ -9173,6 +9925,63 @@ function updateHud() {
   if (hudCache.panelHidden !== hidePanel) {
     dom.panel.classList.toggle('hidden', hidePanel);
     hudCache.panelHidden = hidePanel;
+  }
+
+  /* 连击徽章：连击达到 2 才显示，回到标题 / 失败 / 结局自动隐藏 */
+  const comboStateOk = game.state === 'DESCENDING' || game.state === 'OPENING' || game.state === 'EVENT' || game.state === 'CLOSING' || game.state === 'DOOR_SCARE';
+  const showCombo = comboStateOk && game.combo >= 2;
+  const comboKey = showCombo ? (game.combo + '|' + (game.combo >= 5 ? '1' : '0')) : '';
+  if (hudCache.comboKey !== comboKey) {
+    dom.comboBadge.classList.toggle('hidden', !showCombo);
+    if (showCombo) {
+      dom.comboCount.textContent = String(game.combo);
+      dom.comboLabel.textContent = game.combo >= 5 ? '势不可挡' : '连续识破';
+      dom.comboBadge.classList.toggle('hot', game.combo >= 4);
+    }
+    hudCache.comboKey = comboKey;
+  }
+
+  /* 异常楼层词条徽章：下降时预告下一站，停靠时显示本层 */
+  let anomalyText = '', anomalyShow = false, anomalyNightmare = false, anomalyNext = false;
+  if (game.state === 'DESCENDING' && game.nextModifier) {
+    anomalyShow = true;
+    anomalyNext = true;
+    anomalyNightmare = !!game.nextModifier.nightmare;
+    anomalyText = (anomalyNightmare ? '惊魂层' : '下一站') + ' · ' + game.nextModifier.name + '：' + game.nextModifier.desc;
+  } else if ((game.state === 'OPENING' || game.state === 'EVENT' || game.state === 'CLOSING') && game.modifier) {
+    anomalyShow = true;
+    anomalyNightmare = !!game.modifier.nightmare;
+    anomalyText = (anomalyNightmare ? '惊魂层 · ' : '本层 · ') + game.modifier.name + '：' + game.modifier.desc;
+  }
+  const anomalyKey = (anomalyShow ? '1' : '0') + '|' + (anomalyNightmare ? '1' : '0') + '|' + (anomalyNext ? '1' : '0') + '|' + anomalyText;
+  if (hudCache.anomalyKey !== anomalyKey) {
+    dom.anomalyBadge.classList.toggle('hidden', !anomalyShow);
+    dom.anomalyBadge.classList.toggle('nightmare', anomalyShow && anomalyNightmare);
+    dom.anomalyBadge.classList.toggle('next', anomalyShow && anomalyNext);
+    if (anomalyShow) dom.anomalyText.textContent = anomalyText;
+    hudCache.anomalyKey = anomalyKey;
+  }
+
+  /* 极限卡点 / 失误飘字 */
+  let toastShow = false, toastKey = '';
+  if (game.toast && game.state !== 'TITLE' && game.state !== 'GAMEOVER') {
+    const age = game.time - game.toast.at;
+    if (age >= 0 && age < game.toast.dur) {
+      toastShow = true;
+      toastKey = String(game.toast.at) + '|' + game.toast.text;
+    }
+  }
+  if (hudCache.toastKey !== toastKey) {
+    hudCache.toastKey = toastKey;
+    if (toastShow) {
+      dom.feedbackToast.textContent = game.toast.text;
+      dom.feedbackToast.classList.remove('hidden', 'bad', 'info', 'blocked', 'perfect', 'show');
+      dom.feedbackToast.classList.add(game.toast.kind || 'info');
+      restartAnim(dom.feedbackToast, 'show');
+    } else {
+      dom.feedbackToast.classList.add('hidden');
+      dom.feedbackToast.classList.remove('show');
+    }
   }
 
   /* 楼层数字 */
@@ -9401,13 +10210,12 @@ window.ElevatorGame = {
   CONFIG, ASSETS, VIEW, game, AudioEngine,
   startGame, restartRun, requestClose,
   updateGame, updateHud, renderFrame, refreshHintsAndThreat,
-  generateEvent, startOpening, enterEvent, startEnding, triggerJumpscare,
+  beginDescent, generateEvent, startOpening, enterEvent, startEnding, triggerJumpscare,
   startDoorScare, spawnSilhouette, showEndingResult,
   debug: {
     /* 切到指定走廊并强制进入 EVENT 状态（默认空楼层） */
     enterCorridor(type, opts = {}) {
       game.state = 'EVENT';
-      game.stateT = 0;
       game.stateT = 0;
       game.corridor = type || 'archive';
       game.corridorChangedAt = game.time;
@@ -9418,6 +10226,13 @@ window.ElevatorGame = {
       game.entities = [];
       game.eventPlan = [];
       game.planWasEmpty = false;
+      game.pendingClose = 0;
+      game.closeLockAt = 0;
+      game.closeTime = CONFIG.door.closeTime;
+      game.lastBoardAt = -10;
+      game.toast = null;
+      game.modifier = opts.modifier ? makeModifier(opts.modifier, !!opts.nightmare) : null;
+      game.nextModifier = null;
       dom.titleScreen.classList.add('hidden');
       dom.gameoverScreen.classList.add('hidden');
       dom.endingScreen.classList.add('hidden');
@@ -9447,6 +10262,15 @@ window.ElevatorGame = {
     },
     /* 清空当前场景角色 */
     clearEntities() { game.entities = []; },
+    /* 直接设置当前层异常词条（空值表示恢复正常层） */
+    setModifier(type, nightmare = false) {
+      game.modifier = type ? makeModifier(type, !!nightmare) : null;
+      game.nextModifier = null;
+      game.pendingClose = 0;
+      game.closeLockAt = 0;
+      refreshHintsAndThreat();
+      updateHud();
+    },
     /* 强制触发某类门窗惊吓 */
     scare(type, opts = {}) {
       game.state = 'EVENT'; game.doorGap = 0; game.openT = 0; game.closeT = 1;
