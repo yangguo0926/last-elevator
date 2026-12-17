@@ -1099,7 +1099,10 @@ button:focus-visible {
 .rules-card {
   position: relative;
   width: 86cqw;
-  padding: 6.4cqw 6cqw 6cqw;
+  max-height: 96cqh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 5.4cqw 6cqw 5.2cqw;
   border-radius: 2cqw;
   border: 0.28cqw solid #606566;
   background:
@@ -1144,6 +1147,12 @@ button:focus-visible {
   text-shadow: 0 0.35cqw 0 #000, 0 0 2cqw rgba(255, 255, 255, 0.1);
 }
 
+.rules-card::-webkit-scrollbar { display: none; }
+
+.rules-title {
+  margin-bottom: 2.8cqw;
+}
+
 .rules-list {
   list-style: none;
   counter-reset: rule;
@@ -1151,15 +1160,15 @@ button:focus-visible {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2.15cqw;
+  gap: 1.7cqw;
 }
 
 .rules-list li {
   position: relative;
   counter-increment: rule;
   padding-left: 6.1cqw;
-  font-size: 2.92cqw;
-  line-height: 1.55;
+  font-size: 2.78cqw;
+  line-height: 1.5;
   color: #c7c3b9;
   text-align: left;
 }
@@ -1619,12 +1628,12 @@ button:focus-visible {
         <ol class="rules-list">
           <li><b>目标：</b>电梯从 50F 一路降到 01F，最多把 <b>15 名正常人</b> 带到出口大厅。</li>
           <li><b>操作：</b>停靠开门后，正常人会自己走进来。你唯一要做的，是在合适的时机按「关门」（或键盘 <kbd>空格</kbd> / <kbd>Enter</kbd>）。</li>
-          <li><b>辨认：</b>不是每个人都是人。除了脸、走路姿势和手里的东西，还要小心会伪装成上班族或保安的<b>画皮乘客</b>——它走到近处才会现形。</li>
+          <li><b>辨认：</b>不是每个人都是人。<b>画皮乘客</b>会装成上班族、保安、学生或工人走近；还有一分为二的<b>双生诡童</b>、停顿凝视的<b>无面访客</b>、熄灯的<b>断电幽灵</b>、提线抽搐的<b>提线尸</b>与贴地窜行的<b>爬行病人</b>。</li>
           <li><b>极限卡点：</b>正常人刚跨进门槛的瞬间就按关门，可以把它身后的怪物挡在门外，并累积<b>连击</b>；提前放走正常人会中断连击。</li>
-          <li><b>异常楼层：</b>门上方会显示本层异常：「黑暗」远处只剩轮廓，「疾行」异常体加速，「门机卡滞」门闭合前段挡不住怪物，「电磁干扰」关门延迟生效，「回响」后面还有第二波。</li>
-          <li><b>惊魂层：</b>40、30、20、10 层会强制停靠，并出现高危组合和异常词条，务必提前准备关门。</li>
-          <li><b>警告：</b>满员后不会再多载一人，但怪物依然会进来。门关得够快，它们才只能隔着玻璃看着你。</li>
-          <li><b>评级：</b>抵达 1F 后按获救人数、极限卡点、识破异常和最高连击给出 S、A、B、C 评级。</li>
+          <li><b>异常楼层：</b>门上方会显示本层异常：「黑暗」远处只剩轮廓，「疾行」异常体加速，「门机卡滞」门闭合前段挡不住怪物，「电磁干扰」关门延迟生效，「回响」后面还有第二波，「幽灵停靠」空楼层片刻后会有东西贴到眼前。</li>
+          <li><b>惊魂层：</b>42、34、26、18、10 层会强制停靠，并出现高危组合和异常词条，务必提前准备关门。</li>
+          <li><b>警告：</b>满员后正常人会退回走廊，但怪物依然会进来。门关得够快，它们才只能隔着玻璃看着你。</li>
+          <li><b>评级：</b>抵达 1F 后按获救人数、极限卡点、识破异常和最高连击给出 S、A、B、C 评级；S 级至少需要救出 12 人。</li>
         </ol>
         <button id="rulesCloseBtn" class="btn-metal btn-small btn-primary" type="button">
           <span class="btn-main">知道了</span>
@@ -1738,13 +1747,18 @@ const CONFIG = {
     },
     monster: {
       floatingGirl:    { height: 0.84, speed: [0.345, 0.378], triggerZ: 0.54, floatSpeed: 0.032, riseTime: 0.78, riseHeight: 330 },
-      swirlKid:        { height: 0.78, speed: [0.352, 0.390] },
-      zombieOffice:    { height: 1.02, speed: [0.310, 0.342], lungeAtZ: 0.32, lungeMul: 1.28 },
-      tallHatGhost:    { height: 1.34, speed: [0.300, 0.330] },
-      tentacleGuard:   { height: 1.02, speed: [0.358, 0.392] },
-      longArms:        { height: 0.92, speed: [0.265, 0.300], dashAtZ: 0.62, dashSpeed: [0.78, 0.90] },
-      chainsawButcher: { height: 1.20, speed: [0.430, 0.472] },
-      mimicPassenger:  { height: 1.02, speed: [0.342, 0.382], revealZ: 0.54 }
+      swirlKid:        { height: 0.78, speed: [0.355, 0.395] },
+      zombieOffice:    { height: 1.02, speed: [0.318, 0.350], lungeAtZ: 0.36, lungeMul: 1.34 },
+      tallHatGhost:    { height: 1.34, speed: [0.308, 0.338] },
+      tentacleGuard:   { height: 1.02, speed: [0.372, 0.408] },
+      longArms:        { height: 0.92, speed: [0.275, 0.310], dashAtZ: 0.64, dashSpeed: [0.84, 1.00] },
+      chainsawButcher: { height: 1.20, speed: [0.442, 0.488] },
+      mimicPassenger:  { height: 1.02, speed: [0.352, 0.392], revealZ: 0.56 },
+      splitTwin:       { height: 0.82, speed: [0.345, 0.385], splitZ: 0.58, splitGap: 0.07, cloneSpeedMul: 1.08 },
+      puppetCorpse:    { height: 1.10, speed: [0.275, 0.310], freezeTime: 0.26, lurchTime: 0.30, lurchMul: 2.35 },
+      facelessVisitor: { height: 1.15, speed: [0.328, 0.362], stareZ: 0.085, stareTime: 0.85, resumeMul: 1.45 },
+      breakerGhost:    { height: 1.08, speed: [0.325, 0.360], blackoutZ: 0.66, blackoutTime: 1.55 },
+      spiderPatient:   { height: 0.86, speed: [0.305, 0.340], dashAtZ: 0.52, dashMul: 1.55, zigAmp: 0.15 }
     }
   },
 
@@ -1752,35 +1766,50 @@ const CONFIG = {
   spawn: {
     /* 按楼层分段：从上往下依次取第一个 floor >= minFloor 的档位 */
     bands: [
-      { minFloor: 31, weights: { humans: 45, mixed: 22, monsters: 22, empty: 11 }, twoHumans: 0.30, threeHumans: 0.10, twoMonsters: 0.03, mixedTwoHumans: 0.12, trapGap: [0.98, 1.36], pureScare: 0.09 },
-      { minFloor: 21, weights: { humans: 37, mixed: 29, monsters: 25, empty: 9 },  twoHumans: 0.34, threeHumans: 0.17, twoMonsters: 0.11, mixedTwoHumans: 0.18, trapGap: [0.88, 1.22], pureScare: 0.11 },
-      { minFloor: 11, weights: { humans: 29, mixed: 34, monsters: 30, empty: 7 },  twoHumans: 0.38, threeHumans: 0.25, twoMonsters: 0.21, mixedTwoHumans: 0.26, trapGap: [0.78, 1.06], pureScare: 0.14 },
-      { minFloor: 2,  weights: { humans: 21, mixed: 39, monsters: 34, empty: 6 },  twoHumans: 0.42, threeHumans: 0.33, twoMonsters: 0.31, mixedTwoHumans: 0.40, trapGap: [0.68, 0.94], pureScare: 0.17 }
+      { minFloor: 31, weights: { humans: 40, mixed: 26, monsters: 24, empty: 10 }, twoHumans: 0.30, threeHumans: 0.12, twoMonsters: 0.06, mixedTwoHumans: 0.14, trapGap: [0.92, 1.28], pureScare: 0.10 },
+      { minFloor: 21, weights: { humans: 32, mixed: 33, monsters: 27, empty: 8 },  twoHumans: 0.34, threeHumans: 0.20, twoMonsters: 0.15, mixedTwoHumans: 0.22, trapGap: [0.82, 1.14], pureScare: 0.12 },
+      { minFloor: 11, weights: { humans: 25, mixed: 38, monsters: 31, empty: 6 },  twoHumans: 0.38, threeHumans: 0.28, twoMonsters: 0.25, mixedTwoHumans: 0.30, trapGap: [0.72, 0.96], pureScare: 0.15 },
+      { minFloor: 2,  weights: { humans: 18, mixed: 42, monsters: 35, empty: 5 },  twoHumans: 0.42, threeHumans: 0.36, twoMonsters: 0.35, mixedTwoHumans: 0.44, trapGap: [0.64, 0.88], pureScare: 0.18 }
     ],
     /* 10F 以下的额外加压：随楼层接近 2F，按 k=0.55→1.0 逐渐生效 */
     belowTenFloor: 10,
     belowTen: {
-      weightsAdd: { humans: -3, mixed: 6, monsters: 4, empty: -2 },
-      trapGapScale: 0.86,            // 混合陷阱的尾随间隔更短，更考反应
-      twoMonstersAdd: 0.14,
-      mixedTwoHumansAdd: 0.16,
+      weightsAdd: { humans: -4, mixed: 7, monsters: 5, empty: -2 },
+      trapGapScale: 0.82,            // 混合陷阱的尾随间隔更短，更考反应
+      twoMonstersAdd: 0.16,
+      mixedTwoHumansAdd: 0.18,
       threeHumansAdd: 0.12,
       pureScareAdd: 0.10,
       chainsawWeightAdd: 5,          // 电锯屠夫权重增加
       mimicWeightAdd: 4,             // 画皮乘客权重增加
+      newMonsterWeightAdd: 3,        // 新机制怪物在低层权重增加
       farStartRelief: 0.05           // 极少数怪物会晚一点出现（保留反应窗口，不超过 1 即安全）
+    },
+
+    /* 画皮乘客可能伪装成的正常人外形 */
+    mimicDisguises: ['officeWorker', 'securityGuard', 'studentGirl', 'hardhatWorker'],
+
+    /* 惊魂层额外加压：三怪同层 / 双怪尾随 */
+    nightmare: {
+      thirdMonsterChance: 0.30,
+      secondTrapChance: 0.32
     },
 
     /* 走近电梯的怪物权重（玻璃女鬼只在关门演出中出现，不参与走廊行走池） */
     monsterWeights: [
-      ['floatingGirl', 15],
-      ['swirlKid', 14],
-      ['zombieOffice', 18],
-      ['tallHatGhost', 15],
-      ['tentacleGuard', 14],
+      ['floatingGirl', 13],
+      ['swirlKid', 13],
+      ['zombieOffice', 16],
+      ['tallHatGhost', 13],
+      ['tentacleGuard', 13],
       ['longArms', 14],
       ['chainsawButcher', 11],
-      ['mimicPassenger', 10]
+      ['mimicPassenger', 11],
+      ['splitTwin', 11],
+      ['puppetCorpse', 10],
+      ['facelessVisitor', 12],
+      ['breakerGhost', 10],
+      ['spiderPatient', 12]
     ],
 
     /* 走位与出现节奏 */
@@ -1792,46 +1821,49 @@ const CONFIG = {
       mixedHumansTwo: [-0.06, 0.36],
       mixedMonster: -0.24,
       monsterSingle: 0.02,
-      monsterDouble: [-0.33, 0.26]
+      monsterDouble: [-0.33, 0.26],
+      monsterTriple: [-0.34, 0.03, 0.29]
     },
     stagger: {
       humanDelay: 0.28,       // 两位正常人先后出现
       monsterDelay: 0.36,     // 两只怪物先后出现
-      trapMinSpawnDelay: 0.16 // 尾随怪物最早何时从尽头出现
+      trapMinSpawnDelay: 0.16,// 尾随怪物最早何时从尽头出现
+      secondTrapDelay: 0.72   // 惊魂层第二只尾随怪的到达间隔
     }
   },
 
   /* 异常楼层词条：每层停靠随机出现，楼层越低概率越高 */
   anomaly: {
     chanceBands: [
-      { minFloor: 31, chance: 0.18 },
-      { minFloor: 21, chance: 0.28 },
-      { minFloor: 11, chance: 0.38 },
-      { minFloor: 2,  chance: 0.50 }
+      { minFloor: 31, chance: 0.22 },
+      { minFloor: 21, chance: 0.34 },
+      { minFloor: 11, chance: 0.46 },
+      { minFloor: 2,  chance: 0.58 }
     ],
     types: {
-      blackout: { name: '黑暗楼层', desc: '灯管失灵，远处只剩轮廓', weight: 18, color: '#7fd0c4' },
-      haste:    { name: '疾行异常', desc: '它们变快了，提前按关门', weight: 22, color: '#ff9e5c', speedMul: 1.18 },
-      slowDoor: { name: '门机卡滞', desc: '门闭合前段挡不住怪物', weight: 20, color: '#ffbe62', closeTimeMul: 1.35, holdFraction: 0.38 },
-      delay:    { name: '电磁干扰', desc: '关门指令延迟 0.28 秒生效', weight: 20, color: '#8fb8ff', delay: 0.28 },
-      echo:     { name: '回响楼层', desc: '后面还有第二波，先别关门', weight: 20, color: '#d090ff' }
+      blackout: { name: '黑暗楼层', desc: '灯管失灵，远处只剩轮廓', weight: 17, color: '#7fd0c4' },
+      haste:    { name: '疾行异常', desc: '它们变快了，提前按关门', weight: 21, color: '#ff9e5c', speedMul: 1.20 },
+      slowDoor: { name: '门机卡滞', desc: '门闭合前段挡不住怪物', weight: 19, color: '#ffbe62', closeTimeMul: 1.38, holdFraction: 0.38 },
+      delay:    { name: '电磁干扰', desc: '关门指令延迟 0.32 秒生效', weight: 19, color: '#8fb8ff', delay: 0.32 },
+      echo:     { name: '回响楼层', desc: '后面还有第二波，先别关门', weight: 19, color: '#d090ff' },
+      phantom:  { name: '幽灵停靠', desc: '空楼层片刻后，有东西贴到眼前', weight: 17, color: '#c7a2ff', delay: 0.70, spawnZ: 0.46 }
     },
-    hardPool: ['haste', 'delay', 'slowDoor', 'echo', 'blackout']
+    hardPool: ['haste', 'delay', 'slowDoor', 'echo', 'blackout', 'phantom']
   },
 
   /* 难度爬升：楼层越低，异常体移动越快 */
   difficulty: {
-    monsterSpeedAtTop: 1.04,
-    monsterSpeedAtBottom: 1.14,
-    minTrapGap: 0.62
+    monsterSpeedAtTop: 1.06,
+    monsterSpeedAtBottom: 1.18,
+    minTrapGap: 0.58
   },
 
   /* 惊魂层：强制停靠、强制异常、强制高危事件 */
-  milestones: [40, 30, 20, 10],
+  milestones: [42, 34, 26, 18, 10],
 
   /* 连击与结算评级 */
   rank: {
-    s: 132, a: 102, b: 70,
+    s: 150, a: 120, b: 85, sSaved: 12,
     names: { S: '传奇司机', A: '老练司机', B: '幸存司机', C: '惊魂乘客' },
     perfectWindow: 0.24,
     perfectBonus: 6,
@@ -1939,7 +1971,12 @@ const ASSETS = {
       tentacleGuard: null,
       longArms: null,
       chainsawButcher: null,
-      mimicPassenger: null
+      mimicPassenger: null,
+      splitTwin: null,
+      puppetCorpse: null,
+      facelessVisitor: null,
+      breakerGhost: null,
+      spiderPatient: null
     }
   },
   ui: {
@@ -2664,6 +2701,82 @@ const AudioEngine = {
     og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.11, t + 0.05); og.gain.exponentialRampToValueAtTime(0.0006, t + 0.42);
     o.connect(lp); lp.connect(og); this.out(og, 0.22);
     o.start(t); o.stop(t + 0.46);
+  },
+
+  /* 双生诡童分裂：两声错位的尖细童声 + 撕裂噪声 */
+  splitCue() {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const n = this.noise(t, 0.26);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
+    bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(420, t + 0.24);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t); ng.gain.linearRampToValueAtTime(0.085, t + 0.015); ng.gain.exponentialRampToValueAtTime(0.0006, t + 0.25);
+    n.connect(bp); bp.connect(ng); this.out(ng, 0.18);
+    [0, 0.075].forEach((d, i) => {
+      const o = ctx.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(i ? 760 : 980, t + d);
+      o.frequency.exponentialRampToValueAtTime(i ? 380 : 520, t + d + 0.24);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.linearRampToValueAtTime(0.052, t + d + 0.015); g.gain.exponentialRampToValueAtTime(0.0006, t + d + 0.26);
+      o.connect(g); this.out(g, 0.16);
+      o.start(t + d); o.stop(t + d + 0.3);
+    });
+  },
+
+  /* 提线尸抽搐：木质关节的干涩吱呀声 */
+  creakCue() {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const o = ctx.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(132, t); o.frequency.linearRampToValueAtTime(96, t + 0.11); o.frequency.linearRampToValueAtTime(154, t + 0.24);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 6.5; bp.frequency.setValueAtTime(760, t); bp.frequency.linearRampToValueAtTime(1250, t + 0.22);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.075, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0006, t + 0.25);
+    o.connect(bp); bp.connect(g); this.out(g, 0.18);
+    o.start(t); o.stop(t + 0.28);
+  },
+
+  /* 无面访客停在门口凝视：低频下坠 + 耳鸣 */
+  stareCue() {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(118, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.72);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0006, t + 0.78);
+    o.connect(g); this.out(g, 0.28);
+    o.start(t); o.stop(t + 0.82);
+    const r = ctx.createOscillator(); r.type = 'triangle';
+    r.frequency.setValueAtTime(2140, t); r.frequency.linearRampToValueAtTime(1980, t + 0.8);
+    const rg = ctx.createGain();
+    rg.gain.setValueAtTime(0.0001, t); rg.gain.linearRampToValueAtTime(0.016, t + 0.12); rg.gain.exponentialRampToValueAtTime(0.0004, t + 0.84);
+    r.connect(rg); this.out(rg, 0.3);
+    r.start(t); r.stop(t + 0.88);
+  },
+
+  /* 断电幽灵：电闸跳闸、电流急坠与继电器爆裂 */
+  powerDownCue() {
+    if (!this.ok()) return;
+    const ctx = this.ctx, t = this.now();
+    const o = ctx.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(34, t + 0.55);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1400, t); lp.frequency.exponentialRampToValueAtTime(180, t + 0.58);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0006, t + 0.62);
+    o.connect(lp); lp.connect(g); this.out(g, 0.28);
+    o.start(t); o.stop(t + 0.66);
+    const n = this.noise(t, 0.2);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t); ng.gain.linearRampToValueAtTime(0.1, t + 0.008); ng.gain.exponentialRampToValueAtTime(0.0005, t + 0.18);
+    n.connect(hp); hp.connect(ng); this.out(ng, 0.16);
+    const b = ctx.createOscillator(); b.type = 'square';
+    b.frequency.setValueAtTime(72, t); b.frequency.setValueAtTime(48, t + 0.07);
+    const bg = ctx.createGain();
+    bg.gain.setValueAtTime(0.0001, t); bg.gain.linearRampToValueAtTime(0.11, t + 0.01); bg.gain.exponentialRampToValueAtTime(0.0006, t + 0.24);
+    b.connect(bg); this.out(bg, 0.2);
+    b.start(t); b.stop(t + 0.27);
   },
 
   /* 异常楼层提示：低沉金属摩擦 + 警示音 */
@@ -6133,20 +6246,23 @@ function drawMimicPassenger(ctx, e, t, p) {
   const revealed = (e.reveal == null ? 0 : e.reveal) >= 0.5;
   const isGuard = e.disguise === 'securityGuard';
   if (!revealed) {
-    /* 伪装阶段：与正常人一致，只在近距离偶尔出现极轻微的抽搐与黑条 */
+    /* 伪装阶段：与对应正常人一致，只在近距离偶尔出现极轻微的抽搐与黑条 */
     const twitch = e.z < 0.72 ? Math.max(0, Math.sin(t * 31 + 1.3) - 0.84) * 2.2 : 0;
+    const disguiseDrawer = HUMAN_DRAWERS[e.disguise] || drawOfficeWorker;
     ctx.save();
     ctx.translate(twitch, 0);
-    if (isGuard) drawSecurityGuard(ctx, e, t, p);
-    else drawOfficeWorker(ctx, e, t, p);
+    disguiseDrawer(ctx, e, t, p);
     ctx.restore();
-    if (e.z < 0.66) {
-      const k = smoothstep(0.66, 0.54, e.z);
+    if (e.z < 0.68) {
+      const k = smoothstep(0.68, 0.56, e.z);
       const blink = Math.sin(t * 47) > 0.72 ? 0.6 : 0.18;
       ctx.save();
       ctx.globalAlpha = k * blink;
       ctx.fillStyle = '#050708';
-      const gy = isGuard ? -161 : -154;
+      let gy = -154;
+      if (isGuard) gy = -161;
+      else if (e.disguise === 'studentGirl') gy = -145;
+      else if (e.disguise === 'hardhatWorker') gy = -158;
       ctx.fillRect(-6.4, gy + Math.sin(t * 59) * 0.7, 12.8, 2.1);
       ctx.restore();
     }
@@ -6177,6 +6293,399 @@ function drawMimicPassenger(ctx, e, t, p) {
 }
 
 /* =====================================================================
+ *  怪物 9：双生诡童（走到中段一分为二）
+ * ===================================================================== */
+function drawSplitTwin(ctx, e, t, p) {
+  const split = !!e.splitDone;
+  const unit = (ox, sc, tilt, phase, ghost, lead) => {
+    ctx.save();
+    ctx.translate(ox, -Math.abs(Math.sin(phase)) * 1.6 * sc);
+    ctx.scale(sc, sc);
+    const sw = Math.sin(phase);
+    const skin = ghost ? '#d6dde0' : '#d5c4b4';
+    const dress = ghost ? '#aab8bd' : '#2d3950';
+    const dressD = ghost ? '#65767e' : '#171f31';
+    /* 双腿 */
+    for (const [side, ph] of [[-1, phase + Math.PI], [1, phase]]) {
+      const pose = legPose(ph, side, { hipY: -57, hipW: 4.4, amp: 9.5, lift: 4.2 });
+      const legCol = ghost ? (side < 0 ? '#c3ccd0' : '#dbe1e2') : (side < 0 ? '#b09a8a' : skin);
+      limbPath(ctx, [[pose.hx, pose.hy], [pose.kx, pose.ky], [pose.fx, pose.fy - 1]], legCol, 5.2, INK, 1.7);
+      drawLegBand(ctx, pose, 0.5, 0.86, ghost ? '#e8ecea' : '#d8d7ce', 5.0);
+      drawShoe(ctx, pose, { shoe: '#111317', shoeHi: 'rgba(200,208,220,0.25)', shoeW: 6.4, shoeH: 3.4 });
+    }
+    /* 裙子 */
+    const skW = 16.5 + (ghost ? 2 : 0);
+    const dg = lg(ctx, -skW, 0, skW, 0, [[0, dressD], [0.38, dress], [0.7, ghost ? '#cdd7d9' : '#43526e'], [1, dressD]]);
+    ctx.beginPath();
+    ctx.moveTo(-9, -93); ctx.lineTo(9, -93);
+    ctx.quadraticCurveTo(skW * 0.9, -72, skW + sw * 1.6, -46);
+    ctx.quadraticCurveTo(skW * 0.45, -41, 2, -45);
+    ctx.quadraticCurveTo(-skW * 0.55, -40, -skW + sw * 1.6, -46);
+    ctx.quadraticCurveTo(-skW * 0.9, -72, -9, -93);
+    ctx.closePath(); ctx.fillStyle = dg; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+    for (let k = 0; k < 4; k++) strokeLine(ctx, -6 + k * 4, -91, -skW * 0.8 + k * skW * 0.53 + sw, -47, k % 2 ? 'rgba(190,204,216,0.26)' : 'rgba(4,8,16,0.5)', 1.0);
+    /* 上身 */
+    const tg = lg(ctx, -10, 0, 10, 0, [[0, dressD], [0.4, dress], [0.75, ghost ? '#d3dcdd' : '#4a5a78'], [1, dressD]]);
+    paintPoly(ctx, [[-9, -110], [-10, -91], [10, -91], [10, -110], [5, -115], [-5, -115]], tg, INK, 2.1);
+    /* 衣领与领结 */
+    paintPoly(ctx, [[-6, -113], [0, -106], [6, -113], [3.5, -117], [0, -113], [-3.5, -117]], ghost ? '#bcc7c9' : '#d8d7cf', INK, 1.2);
+    if (!ghost) {
+      paintPoly(ctx, [[0, -107], [-5, -110], [-5, -102]], '#7d2630', INK, 1.1);
+      paintPoly(ctx, [[0, -107], [5, -110], [5, -102]], '#8a2e37', INK, 1.1);
+      ek(ctx, 0, -107, 1.8, 1.8, '#a03a42', INK, 0.8);
+    } else {
+      strokeLine(ctx, 0, -106, 0, -92, 'rgba(30,42,48,0.6)', 1.1);
+      ek(ctx, 0, -100, 1.5, 1.5, '#3a4a52', INK, 0.7);
+    }
+    /* 手臂 */
+    if (!split) {
+      const inner = ox < 0 ? 1 : -1;
+      arm2(ctx, inner * 8, -109, inner * 15, -92, inner * 12.5, -74, dress, 5.6, skin, 3.4, 1.9);
+      arm2(ctx, -inner * 8, -109, -inner * 14, -90 + sw * 1.2, -inner * 13, -70 + sw * 2.2, dress, 5.6, skin, 3.4, 1.9);
+    } else {
+      arm2(ctx, -8, -109, -14, -91 + sw * 2.5, -12 + Math.sin(t * 3 + (lead ? 0 : 1.4)) * 3.2, -72, dress, 5.6, skin, 3.4, 1.9);
+      arm2(ctx, 8, -109, 14, -91 - sw * 2.5, 12 - Math.sin(t * 3 + (lead ? 0.8 : 2.1)) * 3.2, -72, dress, 5.6, skin, 3.4, 1.9);
+    }
+    /* 头 */
+    const hy = -126 + (ghost ? Math.sin(t * 2.2 + ox) * 0.6 : 0);
+    ctx.save();
+    ctx.translate(0, hy);
+    ctx.rotate(tilt);
+    if (ghost) {
+      drawSkinHead(ctx, 0, 0, 9.6, 11.2, '#dde3e4', '#8d9aa0', { ears: false, neck: false });
+      ek(ctx, -3.8, 1.0, 2.1, 2.7, '#05070a');
+      ek(ctx, 3.8, 1.0, 2.1, 2.7, '#05070a');
+      ek(ctx, -3.8, 0.4, 0.55, 0.6, 'rgba(220,236,242,0.78)');
+      ek(ctx, 3.8, 0.4, 0.55, 0.6, 'rgba(220,236,242,0.78)');
+      strokeLine(ctx, -4.4, 6.2, 4.4, 6.2, '#1a0b10', 1.5);
+      for (let k = 0; k < 4; k++) strokeLine(ctx, -3.2 + k * 2.2, 4.8, -3.0 + k * 2.2, 7.6, 'rgba(20,26,32,0.85)', 0.8);
+      paintPoly(ctx, [[-10, -2], [-8, -11], [0, -14], [8, -11], [10, -2], [7, -6], [2, -4], [-2, -7], [-7, -5]], '#11161a', INK, 1.5);
+      ctx.restore();
+    } else {
+      drawSkinHead(ctx, 0, 0, 9.6, 11.2, '#dccaba', '#a18a79', { ears: false, neck: false });
+      drawPlainFace(ctx, 0, 0, { eyeGap: 3.7, eyeY: 1.2, eyeW: 1.45, eyeH: 1.2, brow: 'rgba(48,36,30,0.55)', browTilt: 1.9, mouthOpen: false });
+      const hg = lg(ctx, -12, -14, 12, 4, [[0, '#151318'], [0.5, '#2a2528'], [1, '#0c0b0e']]);
+      ctx.beginPath();
+      ctx.moveTo(-10, 1); ctx.quadraticCurveTo(-12, -10, -5, -14); ctx.quadraticCurveTo(0, -16, 5, -14);
+      ctx.quadraticCurveTo(12, -10, 10, 1); ctx.quadraticCurveTo(6, -4, 0, -6); ctx.quadraticCurveTo(-6, -4, -10, 1);
+      ctx.closePath(); ctx.fillStyle = hg; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke();
+      for (const s2 of [-1, 1]) {
+        const sway2 = Math.sin(phase * 1.3 + (s2 > 0 ? 0.8 : 0)) * 2.2;
+        taperedLimb(ctx, [[s2 * 10, -5], [s2 * 16 + sway2 * 0.5, 3], [s2 * 14 + sway2, 15]], [4.2, 3.4, 1.6], s2 < 0 ? '#1c181c' : '#211c20', INK, 1.3);
+        ek(ctx, s2 * 10, -5, 1.6, 1.6, '#8a2e37', INK, 0.7);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  };
+  if (!split) {
+    unit(-11, 0.62, 0.04 + Math.sin(t * 1.8) * 0.02, p, false, true);
+    unit(11, 0.62, -0.05 - Math.sin(t * 1.8 + 0.8) * 0.02, p + 0.35, false, false);
+    ek(ctx, 0, -72.5, 3.8, 3.4, '#d2b6a2', INK, 1.6);
+  } else {
+    unit(0, 0.84, (e.lane >= 0 ? 0.13 : -0.13) + Math.sin(t * 2.2 + (e.id || 0)) * 0.035, p, true, true);
+  }
+}
+
+/* =====================================================================
+ *  怪物 10：提线尸（定格抽动、猛然前扑）
+ * ===================================================================== */
+function drawPuppetCorpse(ctx, e, t, p) {
+  const cfg = CONFIG.actors.monster.puppetCorpse;
+  const lurch = !!e.dashing;
+  const cycT = (e.jerkT || 0) % (cfg.freezeTime + cfg.lurchTime);
+  const snap = lurch ? smoothstep(cfg.freezeTime, cfg.freezeTime + 0.06, cycT) : 0;
+  const sway = Math.sin(t * 1.7) * 0.035 + (lurch ? Math.sin(t * 28) * 0.018 : 0);
+  /* 头顶垂下的细线 */
+  ctx.save();
+  for (let i = 0; i < 5; i++) {
+    const sx = [-28, -17, 0, 17, 28][i];
+    const tx = sx * 0.55 + Math.sin(t * 1.6 + i * 1.3) * 3.2;
+    const ty = -158 + (i === 2 ? -15 : 0);
+    ctx.beginPath();
+    ctx.moveTo(sx + Math.sin(t * 1.2 + i) * 6, -300);
+    ctx.quadraticCurveTo(sx * 0.8 + Math.sin(t * 1.5 + i) * 4, -220, tx, ty);
+    ctx.strokeStyle = 'rgba(206,214,202,0.26)'; ctx.lineWidth = 0.9; ctx.stroke();
+  }
+  ctx.restore();
+  ctx.translate(0, -Math.abs(Math.sin(p)) * (lurch ? 0.5 : 1.2));
+  ctx.rotate(sway);
+  /* 双腿与木质膝关节 */
+  for (const [side, ph] of [[-1, p + Math.PI], [1, p]]) {
+    const amp = lurch ? 18 : 11;
+    const pose = legPose(ph, side, { hipY: -78, hipW: 8, amp, lift: lurch ? 6 : 3.6 });
+    limbPath(ctx, [[pose.hx, pose.hy], [pose.kx, pose.ky], [pose.fx, pose.fy - 1]], side < 0 ? '#211c1e' : '#2a2526', 10.2, INK, 2.2);
+    ek(ctx, pose.kx, pose.ky, 4.4, 4.2, '#b8a98e', INK, 1.5);
+    ek(ctx, pose.kx - 1.1, pose.ky - 1.2, 1.5, 1.4, 'rgba(244,232,204,0.45)');
+    drawShoe(ctx, pose, { shoe: '#14100e', shoeHi: 'rgba(190,180,160,0.22)', shoeW: 10.0, shoeH: 4.7 });
+    strokeLine(ctx, pose.kx, pose.ky + 3, pose.kx + side * 1.5, lerp(pose.ky, pose.fy, 0.6), 'rgba(120,102,82,0.38)', 1.2);
+  }
+  /* 破旧戏服 */
+  const coat = '#3f2a2c', coatD = '#1d1214', coatHi = '#60403c';
+  const tg = lg(ctx, -27, 0, 27, 0, [[0, coatD], [0.3, coat], [0.66, coatHi], [1, coatD]]);
+  paintPoly(ctx, [[-22, -148], [-24, -114], [-25, -76], [-8, -70], [0, -77], [8, -70], [25, -76], [24, -114], [22, -148], [10, -154], [-10, -154]], tg, INK, 2.7);
+  paintPoly(ctx, [[-24, -86], [-31, -54], [-16, -63], [-8, -48], [0, -62], [9, -47], [17, -64], [31, -53], [24, -86]], coatD, INK, 2.2);
+  strokeLine(ctx, 0, -145, 0, -72, 'rgba(12,8,9,0.72)', 1.5);
+  for (let k = 0; k < 3; k++) ek(ctx, 4.5, -128 + k * 15, 2.2, 2.2, '#b09a76', INK, 0.9);
+  /* 木球形肩关节 */
+  for (const side of [-1, 1]) {
+    ek(ctx, side * 22, -141, 6.4, 6.2, '#b09e82', INK, 1.8);
+    ek(ctx, side * 22 - 1.4, -142.6, 2.0, 1.8, 'rgba(248,232,198,0.42)');
+  }
+  /* 手臂：定格时下垂，扑击时甩起 */
+  const swL = Math.sin(p + 0.4) * (lurch ? 10 : 4.5);
+  const swR = Math.sin(p + Math.PI + 0.4) * (lurch ? 10 : 4.5);
+  const lShaft = lurch ? 1 : 0;
+  arm2(ctx, -22, -141, -27 - lShaft * 7 + swL * 0.5, -114 - lShaft * 10, -20 - lShaft * 15 + swL, -87 - lShaft * 18, coat, 9.4, '#c4baa4', 4.8);
+  arm2(ctx, 22, -141, 27 + lShaft * 7 + swR * 0.5, -114 - lShaft * 10, 20 + lShaft * 15 + swR, -87 - lShaft * 18, coat, 9.4, '#c4baa4', 4.8);
+  for (const side of [-1, 1]) {
+    const hx = (side < 0 ? -20 - lShaft * 15 + swL : 20 + lShaft * 15 + swR), hy = -87 - lShaft * 18;
+    ek(ctx, hx, hy + 3.5, 3.6, 3.4, '#b4a286', INK, 1.4);
+    for (let f = 0; f < 3; f++) strokeLine(ctx, hx - 2.4 + f * 2.4, hy + 6, hx - 3.2 + f * 3.2, hy + 13 + (f % 2) * 1.6, '#c8bea8', 1.5);
+  }
+  /* 瓷面头：裂纹、空洞眼窝、上锁的嘴 */
+  ctx.save();
+  ctx.translate(0, -167 + (lurch ? Math.sin(t * 30) * 1.0 : Math.sin(t * 1.5) * 0.5));
+  ctx.rotate((lurch ? 0.22 * snap : 0.02) + Math.sin(t * 2.0) * 0.025);
+  limbPath(ctx, [[0, 9], [0, 16]], '#6d5d4c', 6.2, INK, 1.8);
+  const pg = lg(ctx, -14, -16, 14, 16, [[0, '#d9cfb8'], [0.45, '#b7a88e'], [1, '#74664f']]);
+  ek(ctx, 0, 0, 13.4, 15.6, pg, INK, 2.5);
+  paintPoly(ctx, [[-13, -4], [-11, -14], [-3, -19], [5, -17], [2, -12], [-5, -10], [-9, -2]], '#181311', INK, 1.5);
+  paintPoly(ctx, [[5, -18], [12, -13], [14, -3], [9, -8], [6, -12]], '#181311', INK, 1.4);
+  ek(ctx, -5.0, -1.2, 3.6, 4.3, '#0a0808', '#2a1e16', 1.2);
+  ek(ctx, 5.0, -1.2, 3.6, 4.3, '#0a0808', '#2a1e16', 1.2);
+  ek(ctx, -4.6, -0.8, 0.9, 0.9, 'rgba(240,228,200,0.85)');
+  ek(ctx, 5.4, -0.8, 0.9, 0.9, 'rgba(240,228,200,0.85)');
+  strokeLine(ctx, -9, -7, -2, -1, 'rgba(50,38,28,0.7)', 1.1);
+  strokeLine(ctx, -2, -1, 3, -5, 'rgba(50,38,28,0.65)', 1.0);
+  strokeLine(ctx, 3, -5, 8, 2, 'rgba(50,38,28,0.6)', 1.0);
+  strokeLine(ctx, 8, 2, 4, 8, 'rgba(50,38,28,0.55)', 0.9);
+  ctx.beginPath();
+  ctx.moveTo(-7.5, 5.8); ctx.quadraticCurveTo(0, 11.5 + (lurch ? 2.5 : 0), 7.5, 5.8); ctx.quadraticCurveTo(0, 8.4, -7.5, 5.8); ctx.closePath();
+  ctx.fillStyle = lurch ? '#4a1216' : '#772129'; ctx.fill(); ctx.strokeStyle = '#24100f'; ctx.lineWidth = 1.2; ctx.stroke();
+  for (let k = 0; k < 4; k++) strokeLine(ctx, -5 + k * 3.3, 6.0, -4.4 + k * 3.3, 8.4, 'rgba(230,220,196,0.75)', 1.0);
+  ek(ctx, -9.5, 4.2, 2.6, 1.8, 'rgba(130,38,40,0.42)');
+  ek(ctx, 9.5, 4.2, 2.6, 1.8, 'rgba(130,38,40,0.42)');
+  roundRectPath(ctx, -11, -22, 22, 4.6, 2.0); ctx.fillStyle = '#5b4a37'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.stroke();
+  ek(ctx, 0, -19.7, 2.0, 2.0, '#c8b896', INK, 0.8);
+  ctx.restore();
+}
+
+/* =====================================================================
+ *  怪物 11：无面访客（到门口停住凝视，随后突然暴起）
+ * ===================================================================== */
+function drawFacelessVisitor(ctx, e, t, p) {
+  const cfg = CONFIG.actors.monster.facelessVisitor;
+  const staring = !!e.stareStarted && !e.stareDone;
+  const stareProg = staring ? clamp((e.stareT || 0) / cfg.stareTime, 0, 1) : 0;
+  const resumed = !!e.stareDone;
+  const bob = staring ? 0 : Math.abs(Math.sin(p)) * 1.1;
+  ctx.translate(0, -bob);
+  if (staring) ctx.rotate(Math.sin(t * 0.9) * 0.006);
+  if (resumed) ctx.rotate(0.06);
+  const skin = '#d6d1c8';
+  /* 赤脚与苍白小腿 */
+  for (const [side, ph] of [[-1, p + Math.PI], [1, p]]) {
+    const pose = legPose(ph, side, { hipY: -86, hipW: 8.2, amp: staring ? 0 : 11.5, lift: staring ? 0 : 4.4 });
+    limbPath(ctx, [[pose.hx, pose.hy], [pose.kx, pose.ky], [pose.fx, pose.fy - 2]], side < 0 ? '#bcb7b0' : skin, 9.4, INK, 2.1);
+    ek(ctx, pose.fx, pose.fy, 5.6, 2.6, '#c7c2b9', INK, 1.8);
+    for (let k = 0; k < 3; k++) strokeLine(ctx, pose.fx + side * 2 + (k - 1) * 2.4, pose.fy + 1.2, pose.fx + side * 2 + (k - 1) * 3.0, pose.fy + 4.0, '#a8a39d', 1.3);
+  }
+  /* 宽大破旧的长袍 */
+  const g1 = '#7d8b90', g2 = '#aab5b6', g3 = '#4a585d';
+  const sway = Math.sin(t * 1.4) * 1.6 + (staring ? 0 : Math.sin(p) * 2.0);
+  const gg = lg(ctx, -31, 0, 31, 0, [[0, g3], [0.3, g1], [0.68, g2], [1, g3]]);
+  ctx.beginPath();
+  ctx.moveTo(-19, -151); ctx.quadraticCurveTo(-25, -110, -23, -72);
+  ctx.quadraticCurveTo(-32, -42, -31 + sway, -17);
+  ctx.quadraticCurveTo(-16, -11, -4 + sway, -18);
+  ctx.quadraticCurveTo(4 + sway, -10, 14 + sway, -17);
+  ctx.quadraticCurveTo(27, -13, 31 + sway, -19);
+  ctx.quadraticCurveTo(32, -44, 23, -72);
+  ctx.quadraticCurveTo(25, -110, 19, -151);
+  ctx.quadraticCurveTo(0, -159, -19, -151);
+  ctx.closePath(); ctx.fillStyle = gg; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.7; ctx.stroke();
+  for (let k = 0; k < 6; k++) strokeLine(ctx, -17 + k * 6.8, -142, -24 + k * 9.2 + sway * 0.7, -20 - (k % 2) * 4, k % 2 ? 'rgba(226,236,234,0.2)' : 'rgba(26,38,44,0.44)', 1.2);
+  paintPoly(ctx, [[-14, -146], [0, -132], [14, -146], [9, -153], [0, -140], [-9, -153]], '#5f6f75', INK, 1.4);
+  ek(ctx, 9, -100, 6.5, 9.2, 'rgba(82,34,30,0.45)', null, 0, 0.2);
+  strokeLine(ctx, -21, -94, -22, -54, 'rgba(20,30,36,0.42)', 1.3);
+  strokeLine(ctx, 21, -90, 22, -48, 'rgba(20,30,36,0.36)', 1.2);
+  /* 长臂：凝视时缓缓抬起 */
+  const armLift = staring ? stareProg * 10 : (resumed ? 10 : 0);
+  const armBob = staring ? Math.sin(t * 1.2) * 0.6 : Math.sin(p) * 3.0;
+  arm2(ctx, -19, -143, -27, -110 - armLift * 0.5, -25 - armLift * 0.5 + armBob, -73 - armLift, g1, 8.4, skin, 4.4, 2.0);
+  arm2(ctx, 19, -143, 27, -110 - armLift * 0.5, 25 + armLift * 0.5 - armBob, -73 - armLift, g2, 8.4, skin, 4.4, 2.0);
+  const hxL = -25 - armLift * 0.5 + armBob, hyL = -73 - armLift;
+  const hxR = 25 + armLift * 0.5 - armBob, hyR = -73 - armLift;
+  for (const [hx, hy, side] of [[hxL, hyL, -1], [hxR, hyR, 1]]) {
+    for (let f = 0; f < 4; f++) {
+      const fx = hx + side * 1.2 + (f - 1.5) * 2.0 + Math.sin(t * 2.2 + f + side) * 0.8;
+      const fy = hy + 9 + Math.abs(f - 1.5) * 1.0 + stareProg * 4;
+      taperedLimb(ctx, [[hx + (f - 1.5) * 1.5, hy + 2], [fx, fy - 4], [fx + Math.sin(t * 3 + f) * 0.7, fy + 5 + (f % 2) * 1.5]], [2.0, 1.6, 1.0], side < 0 ? '#c3beb8' : skin, INK, 1.2);
+    }
+  }
+  /* 脖子与完全空白的脸 */
+  const headTilt = staring ? (0.04 + stareProg * 0.26) : (resumed ? -0.12 : Math.sin(p * 2) * 0.03);
+  ctx.save();
+  ctx.translate(0, -164);
+  ctx.rotate(headTilt);
+  limbPath(ctx, [[0, 9], [0, 16]], '#8c8a8c', 8.2, INK, 2.0);
+  drawSkinHead(ctx, 0, 0, 12.8, 15.8, skin, '#8c8a8c', { neck: false, ears: true });
+  /* 两侧湿发 */
+  for (const side of [-1, 1]) {
+    const hs = Math.sin(t * 1.7 + side) * 2.2;
+    taperedLimb(ctx, [[side * 11, -5], [side * 16 + hs * 0.4, 6], [side * 14 + hs, 22]], [4.2, 3.2, 1.4], side < 0 ? '#111519' : '#161b20', INK, 1.4);
+    taperedLimb(ctx, [[side * 12, 0], [side * 18 + hs * 0.6, 12], [side * 17 + hs, 29]], [3.0, 2.2, 1.0], '#0d1115', INK, 1.2);
+  }
+  /* 没有五官：只有浅浅的眼窝凹陷与一道裂纹 */
+  ek(ctx, -4.8, -1.0, 3.4, 2.2, 'rgba(120,118,122,0.18)');
+  ek(ctx, 4.8, -1.0, 3.4, 2.2, 'rgba(120,118,122,0.18)');
+  strokeLine(ctx, 2.5, -13, 0.8, -4, 'rgba(84,82,86,0.5)', 1.0);
+  strokeLine(ctx, 0.8, -4, 2.4, 3, 'rgba(84,82,86,0.42)', 0.9);
+  /* 凝视越久，嘴缝裂得越开 */
+  const mouthOpen = staring ? 1.2 + stareProg * 5.2 : (resumed ? 7.0 : 0.9);
+  ek(ctx, 0, 8.2, 1.3 + stareProg * 2.2 + (resumed ? 4 : 0), mouthOpen * 0.5 + 0.7, '#09070a', 'rgba(20,16,18,0.8)', 0.8);
+  if (staring && stareProg > 0.35) {
+    strokeLine(ctx, -5.0, 1.5, -5.6, 10 + stareProg * 5, 'rgba(18,14,18,0.68)', 1.2);
+    strokeLine(ctx, 5.0, 1.5, 5.5, 8 + stareProg * 4, 'rgba(18,14,18,0.58)', 1.1);
+  }
+  ctx.restore();
+}
+
+/* =====================================================================
+ *  怪物 12：断电幽灵（靠近后让整层灯管瞬间熄灭）
+ * ===================================================================== */
+function drawBreakerGhost(ctx, e, t, p) {
+  const dark = game.breakerBlackoutUntil > game.time;
+  const flicker = 0.78 + 0.22 * Math.sin(t * 43 + (e.id || 0));
+  ctx.translate(0, -Math.abs(Math.sin(p)) * 1.2);
+  if (dark) {
+    const hg = rg(ctx, 0, -160, 4, 0, -160, 62, [[0, 'rgba(130,226,246,0.24)'], [0.5, 'rgba(80,160,190,0.09)'], [1, 'rgba(60,130,160,0)']]);
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, -160, 62, 0, TAU); ctx.fill();
+  }
+  const suit = '#262f33', suitD = '#11181b', stripe = '#c4a23e';
+  /* 双腿与绝缘靴 */
+  drawHumanLegs(ctx, p, { hipY: -83, hipW: 9.5, amp: 13.0, lift: 5.2, pants: '#222b2e', pantsBack: '#101618', legW: 12.0, shoe: '#0c0e0e', shoeHi: 'rgba(180,196,190,0.22)', shoeW: 11.0, shoeH: 5.2 });
+  /* 工装躯干 */
+  const tg = lg(ctx, -24, 0, 24, 0, [[0, suitD], [0.34, suit], [0.68, '#3d4b50'], [1, suitD]]);
+  paintPoly(ctx, [[-22, -143], [-19, -112], [-18, -80], [18, -80], [20, -112], [23, -143], [11, -150], [-11, -150]], tg, INK, 2.7);
+  /* 反光警示条 */
+  paintPoly(ctx, [[-21, -116], [21, -116], [20, -105], [-20, -105]], stripe, 'rgba(30,26,10,0.6)', 1.2);
+  paintPoly(ctx, [[-21, -96], [21, -96], [20, -88], [-20, -88]], stripe, 'rgba(30,26,10,0.6)', 1.2);
+  for (let k = 0; k < 5; k++) strokeLine(ctx, -16 + k * 8, -115, -15.5 + k * 8, -106, 'rgba(28,24,12,0.55)', 1.0);
+  strokeLine(ctx, 0, -146, 0, -81, 'rgba(8,12,14,0.75)', 1.6);
+  ek(ctx, 12, -127, 5, 4, 'rgba(8,8,8,0.4)', INK, 0.8);
+  ek(ctx, -12, -102, 6.5, 4.5, 'rgba(10,10,10,0.45)');
+  /* 左臂：握着一段断落带电的电缆 */
+  arm2(ctx, -22, -139, -29, -115, -21, -96, suit, 10.0, '#8fa29a', 5.0);
+  const cx0 = -21, cy0 = -95;
+  const cSw = Math.sin(t * 4.2) * 2.4;
+  taperedLimb(ctx, [[cx0, cy0], [cx0 - 4 + cSw, cy0 + 12], [cx0 + 2 + cSw * 1.6, cy0 + 24]], [3.4, 2.8, 2.0], '#191c1b', INK, 1.4);
+  ek(ctx, cx0 + 2 + cSw * 1.6, cy0 + 27, 3.0, 4.2, '#5a4a32', INK, 1.2);
+  /* 右臂：垂着三条断裂电缆 */
+  arm2(ctx, 22, -139, 31, -116, 25, -93, suit, 10.0, '#8fa29a', 5.0);
+  const rx0 = 25, ry0 = -92;
+  for (let k = 0; k < 3; k++) {
+    const ph = t * 3.8 + k * 1.9;
+    const ex = rx0 + (k - 1) * 5 + Math.sin(ph) * 3.6, ey = ry0 + 22 + k * 5 + Math.cos(ph * 1.2) * 2.4;
+    taperedLimb(ctx, [[rx0 + (k - 1) * 2.4, ry0], [rx0 + (k - 1) * 5 + Math.sin(ph + 1) * 3, ry0 + 12], [ex, ey]], [3.0, 2.2, 1.5], '#1f2b2d', INK, 1.3);
+    ek(ctx, ex, ey, 2.2, 3.0, k === 1 ? '#b6462f' : '#3f8a98', INK, 1.0);
+  }
+  /* 焦黑头与发光灯眼、保险丝格栅嘴 */
+  ctx.save();
+  ctx.translate(0, -160 + Math.sin(t * 2.6) * 0.5);
+  ctx.rotate(Math.sin(t * 2.1) * 0.03 + 0.05);
+  limbPath(ctx, [[0, 8], [0, 15]], '#55676a', 8.4, INK, 2.1);
+  drawSkinHead(ctx, 0, 0, 13.2, 15.8, '#9fb0ac', '#53676a', { neck: false, ears: true });
+  paintPoly(ctx, [[-13, -6], [-9, -15], [0, -18], [8, -15], [13, -5], [8, -9], [0, -11], [-8, -8]], '#171c1d', INK, 1.4);
+  ctx.save(); ctx.globalAlpha = flicker;
+  for (const ex of [-5.4, 5.4]) {
+    ek(ctx, ex, -1.6, 4.0, 4.3, '#0a0d0e', '#1d2a2c', 1.4);
+    ek(ctx, ex, -1.6, 2.4, 2.6, dark ? '#c9f7ff' : '#67c8d8');
+    ek(ctx, ex - 0.7, -2.2, 0.9, 0.9, 'rgba(255,255,255,0.9)');
+  }
+  ctx.restore();
+  roundRectPath(ctx, -7.2, 5.2, 14.4, 7.4, 1.5); ctx.fillStyle = '#16191a'; ctx.fill(); ctx.strokeStyle = '#0a0b0b'; ctx.lineWidth = 1.5; ctx.stroke();
+  for (let k = 0; k < 4; k++) strokeLine(ctx, -4.4 + k * 3.0, 6.2, -4.4 + k * 3.0, 11.6, 'rgba(152,172,168,0.62)', 1.1);
+  /* 电火花 */
+  const sparkPts = [[-15 + Math.sin(t * 31) * 3, -12], [15 + Math.cos(t * 27) * 3, -3], [26 + Math.sin(t * 39) * 3, -78], [-22 + Math.cos(t * 33) * 3, -70], [3, -19]];
+  ctx.strokeStyle = dark ? 'rgba(206,246,255,0.94)' : 'rgba(156,226,240,0.72)';
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < sparkPts.length; i++) {
+    const sx = sparkPts[i][0], sy = sparkPts[i][1];
+    const len = 4 + (i % 2) * 3;
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + Math.sin(t * 57 + i) * len, sy + Math.cos(t * 47 + i * 1.7) * len);
+    ctx.lineTo(sx + Math.sin(t * 71 + i * 2.1) * len * 1.5, sy + Math.cos(t * 61 + i) * len * 1.4);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* =====================================================================
+ *  怪物 13：爬行病人（四肢贴地、左右游走并爆发冲刺）
+ * ===================================================================== */
+function drawSpiderPatient(ctx, e, t, p) {
+  const dashing = !!e.dashing;
+  const creep = p * 1.55;
+  const stretch = dashing ? 1 : 0;
+  ctx.translate(0, Math.sin(creep * 2) * 2.0 - (dashing ? 4 : 0));
+  const skin = '#aeb6ab', skinD = '#697269', gown = '#9aa8ad', gownD = '#54626a';
+  const limbs = [
+    { sx: -15, sy: -70, kx: -40 - stretch * 8, ky: -36 - Math.sin(creep) * 7, fx: -41 - stretch * 10, fy: -2 - Math.max(0, Math.cos(creep)) * 5, side: -1 },
+    { sx: 15, sy: -70, kx: 40 + stretch * 8, ky: -36 - Math.sin(creep + Math.PI) * 7, fx: 41 + stretch * 10, fy: -2 - Math.max(0, Math.cos(creep + Math.PI)) * 5, side: 1 },
+    { sx: -10, sy: -52, kx: -34 - stretch * 6, ky: -22 + Math.sin(creep + Math.PI) * 6, fx: -47 - stretch * 12, fy: -1 - Math.max(0, Math.cos(creep + Math.PI)) * 3, side: -1 },
+    { sx: 10, sy: -52, kx: 34 + stretch * 6, ky: -22 + Math.sin(creep) * 6, fx: 47 + stretch * 12, fy: -1 - Math.max(0, Math.cos(creep)) * 3, side: 1 }
+  ];
+  for (const lb of limbs) {
+    limbPath(ctx, [[lb.sx, lb.sy], [lb.kx, lb.ky], [lb.fx, lb.fy - 2]], lb.side < 0 ? skinD : skin, 6.8, INK, 2.2);
+    ek(ctx, lb.kx, lb.ky, 4.0, 3.8, lb.side < 0 ? '#98a298' : '#bfc6bb', INK, 1.5);
+    for (let k = 0; k < 3; k++) {
+      const fx = lb.fx + lb.side * (2 + k * 3.0), fy = lb.fy + k * 0.8;
+      taperedLimb(ctx, [[lb.fx, lb.fy - 1], [fx + lb.side * 2.8, fy - 1.4], [fx + lb.side * 7.2, fy + 0.4 + (k % 2) * 0.8]], [3.0, 2.0, 0.9], lb.side < 0 ? '#8d978e' : '#b4bcb1', INK, 1.5);
+    }
+  }
+  /* 拱起的背与脏病号服 */
+  paintPoly(ctx, [[-24, -84], [-28, -62], [-23, -42], [-10, -34], [10, -34], [23, -42], [28, -62], [24, -84], [10, -90], [-10, -90]], lg(ctx, -28, 0, 28, 0, [[0, gownD], [0.35, gown], [0.7, '#bcc7c9'], [1, gownD]]), INK, 2.6);
+  paintPoly(ctx, [[-9, -86], [9, -86], [7, -58], [0, -50], [-7, -58]], '#7c8783', INK, 1.6);
+  for (let k = 0; k < 4; k++) ek(ctx, Math.sin(t * 2 + k) * 0.8, -82 + k * 8, 3.0, 2.2, '#cfd5ca', INK, 1.0);
+  ek(ctx, 10, -66, 7.5, 6.0, 'rgba(78,26,24,0.55)', null, 0, 0.3);
+  ek(ctx, -14, -48, 5.2, 4.0, 'rgba(64,22,22,0.48)', null, 0, -0.2);
+  strokeLine(ctx, -20, -80, -22, -45, 'rgba(22,32,36,0.46)', 1.3);
+  strokeLine(ctx, 20, -78, 22, -44, 'rgba(22,32,36,0.42)', 1.2);
+  /* 低垂的头与湿发帘 */
+  const hx = 0, hy = -52 + Math.sin(t * 2.8) * 0.8;
+  limbPath(ctx, [[0, -76], [hx, hy - 8]], '#7f8a84', 9.5, INK, 2.0);
+  drawSkinHead(ctx, hx, hy, 14.0, 15.5, '#c9d0c6', '#7c8782', { neck: false, ears: false });
+  ctx.beginPath();
+  ctx.moveTo(hx - 15, hy - 4); ctx.quadraticCurveTo(hx - 22, hy + 14, hx - 26 + Math.sin(t * 2.1) * 3, hy + 34);
+  ctx.quadraticCurveTo(hx - 15, hy + 26, hx - 8 + Math.sin(t * 1.7) * 2, hy + 12);
+  ctx.quadraticCurveTo(hx, hy + 20, hx + 8 + Math.sin(t * 1.9 + 1) * 2, hy + 12);
+  ctx.quadraticCurveTo(hx + 16, hy + 25, hx + 26 + Math.sin(t * 2.3 + 0.5) * 3, hy + 34);
+  ctx.quadraticCurveTo(hx + 22, hy + 12, hx + 15, hy - 4);
+  ctx.quadraticCurveTo(hx, hy - 19, hx - 15, hy - 4);
+  ctx.closePath(); ctx.fillStyle = '#0d0f12'; ctx.fill(); ctx.strokeStyle = '#030405'; ctx.lineWidth = 2.0; ctx.stroke();
+  for (let k = 0; k < 7; k++) {
+    const x0 = hx - 12 + k * 4;
+    strokeLine(ctx, x0, hy - 8, x0 * 1.45 + Math.sin(t * 2.4 + k) * 3, hy + 26 - (k % 2) * 4, k % 2 ? 'rgba(78,88,98,0.55)' : 'rgba(32,36,44,0.6)', 1.0);
+  }
+  /* 发帘下倒悬的惨白脸 */
+  ctx.save();
+  ctx.translate(hx, hy + 4);
+  ctx.rotate((e.lane > 0 ? -0.1 : 0.1) + Math.sin(t * 3.1) * 0.05);
+  ek(ctx, 0, 0, 10.4, 10.0, '#d7ddd3', INK, 1.8);
+  ek(ctx, -4.4, -1.4, 2.5, 2.8, '#050607');
+  ek(ctx, 4.4, -1.4, 2.5, 2.8, '#050607');
+  ek(ctx, -4.0, -1.8, 0.7, 0.7, 'rgba(238,246,238,0.9)');
+  ek(ctx, 4.8, -1.8, 0.7, 0.7, 'rgba(238,246,238,0.9)');
+  ctx.beginPath(); ctx.moveTo(-7, 4.8); ctx.quadraticCurveTo(0, 10.4 + Math.sin(t * 4) * 1.2, 7, 4.8); ctx.quadraticCurveTo(0, 7.0, -7, 4.8); ctx.closePath();
+  ctx.fillStyle = '#22080b'; ctx.fill(); ctx.strokeStyle = '#0c0405'; ctx.lineWidth = 1.2; ctx.stroke();
+  for (let k = 0; k < 4; k++) strokeLine(ctx, -4.8 + k * 3.2, 5.7, -4.2 + k * 3.2, 8.2, 'rgba(226,220,200,0.8)', 1.0);
+  paintPoly(ctx, [[-11, -8], [-6, -13], [0, -14], [6, -13], [11, -8], [6, -9.5], [1, -7.5], [-4, -9.5]], '#0e1114', INK, 1.3);
+  ctx.restore();
+}
+
+/* =====================================================================
  *  角色外观分发表 & 实体贴地绘制
  * ===================================================================== */
 const HUMAN_DRAWERS = {
@@ -6196,8 +6705,17 @@ const MONSTER_DRAWERS = {
   tentacleGuard: drawTentacleGuard,
   longArms: drawLongArms,
   chainsawButcher: drawChainsawButcher,
-  mimicPassenger: drawMimicPassenger
+  mimicPassenger: drawMimicPassenger,
+  splitTwin: drawSplitTwin,
+  puppetCorpse: drawPuppetCorpse,
+  facelessVisitor: drawFacelessVisitor,
+  breakerGhost: drawBreakerGhost,
+  spiderPatient: drawSpiderPatient
 };
+
+function isBlackoutActive() {
+  return !!(game.modifier && game.modifier.type === 'blackout') || game.breakerBlackoutUntil > game.time;
+}
 
 function corridorX(lane, z) { return 270 + lane * lerp(112, 40, z); }
 function corridorFloorY(z) { return lerp(681, 538, z); }
@@ -6253,8 +6771,10 @@ function drawEntity(ctx, e, t) {
   if (e.role === 'monster' && (e.type === 'tallHatGhost' || e.type === 'longArms')) {
     shadowAlpha = 0.44; shadowSpread = e.type === 'longArms' ? 1.6 : 1.05;
   }
-  /* 黑暗楼层：远处的角色逐渐隐入黑暗，只剩模糊轮廓 */
-  if (e.state === 'active' && game.modifier && game.modifier.type === 'blackout'
+  /* 幽灵停靠：凭空浮现时的半透明过渡 */
+  if (e.spawnFade != null && e.spawnFade < 1) alpha *= clamp(e.spawnFade, 0, 1);
+  /* 黑暗楼层 / 断电幽灵：远处的角色逐渐隐入黑暗，只剩模糊轮廓 */
+  if (e.state === 'active' && isBlackoutActive()
       && (game.state === 'EVENT' || game.state === 'CLOSING')) {
     const dk = smoothstep(0.50, 0.92, z);
     alpha *= 1 - dk * 0.82;
@@ -6503,6 +7023,170 @@ function glassFogSwipe(ctx, rect, alpha, t) {
 }
 
 /* 窗外“闷响拍门”的怪物半身（按怪物类型切换） */
+/* 新机制怪物被关在门外时的贴窗半身像（在玻璃窗坐标系内绘制） */
+function drawExtraMonsterBust(ctx, variant, t, imp) {
+  glassFogSwipe(ctx, { x: -70, y: -120, w: 140, h: 240 }, 0.15 + imp * 0.05, t);
+  ctx.save();
+  ctx.rotate(Math.sin(t * 1.7) * 0.015 + (variant === 'puppetCorpse' ? 0.1 : 0));
+  if (variant === 'puppetCorpse') {
+    /* 破旧暗红戏服双肩与木球关节 */
+    paintPoly(ctx, [[-76, 122], [-64, 64], [-28, 46], [28, 46], [64, 64], [76, 122]], '#3a2528', '#0a0607', 4);
+    paintPoly(ctx, [[-22, 50], [0, 72], [22, 50], [12, 44], [0, 54], [-12, 44]], '#5c403c', '#0a0607', 2.4);
+    ek(ctx, -58, 64, 11, 10.6, '#b09e82', '#160f0a', 3);
+    ek(ctx, 58, 64, 11, 10.6, '#b09e82', '#160f0a', 3);
+    ek(ctx, -60, 61, 3.2, 3.0, 'rgba(248,232,198,0.42)');
+    ek(ctx, 56, 61, 3.2, 3.0, 'rgba(248,232,198,0.42)');
+    /* 从窗顶垂到肩部与头顶的提线 */
+    for (const [sx, ex, ey] of [[-56, -52, 48], [-20, -18, 50], [0, 0, -64], [20, 18, 50], [56, 52, 48]]) {
+      ctx.beginPath(); ctx.moveTo(sx, -140); ctx.lineTo(ex, ey);
+      ctx.strokeStyle = 'rgba(214,220,206,0.42)'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    /* 瓷面头颅：裂纹与上锁的冷笑 */
+    ctx.save(); ctx.translate(0, -24 + Math.sin(t * 1.8) * 1.0); ctx.rotate(0.16 + Math.sin(t * 2.1) * 0.03);
+    const pg = lg(ctx, -40, -47, 40, 47, [[0, '#e0d6be'], [0.45, '#b9aa8e'], [1, '#6f614a']]);
+    ek(ctx, 0, 0, 40, 47, pg, '#0b0908', 4);
+    paintPoly(ctx, [[-39, -10], [-32, -40], [-10, -55], [16, -50], [6, -36], [-15, -30], [-28, -6]], '#171210', '#060505', 2.6);
+    paintPoly(ctx, [[16, -53], [36, -38], [41, -8], [27, -24], [19, -38]], '#171210', '#060505', 2.4);
+    for (const ex of [-15, 15]) { ek(ctx, ex, -4, 11, 13, '#080606'); ek(ctx, ex + (ex < 0 ? 1 : -1), -3, 2.6, 2.6, 'rgba(242,230,202,0.9)'); }
+    strokeLine(ctx, -28, -18, -6, -4, 'rgba(56,42,30,0.78)', 2.2);
+    strokeLine(ctx, -6, -4, 10, -15, 'rgba(56,42,30,0.7)', 2.0);
+    strokeLine(ctx, 10, -15, 26, 6, 'rgba(56,42,30,0.66)', 2.0);
+    strokeLine(ctx, 26, 6, 14, 24, 'rgba(56,42,30,0.6)', 1.8);
+    ctx.beginPath();
+    ctx.moveTo(-24, 18); ctx.quadraticCurveTo(0, 36 + Math.sin(t * 6) * 3, 24, 18); ctx.quadraticCurveTo(0, 26, -24, 18); ctx.closePath();
+    ctx.fillStyle = '#6f1c24'; ctx.fill(); ctx.strokeStyle = '#240b0c'; ctx.lineWidth = 2.8; ctx.stroke();
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -16 + k * 8, 19.6, -14 + k * 7.2, 26.6, 'rgba(232,222,196,0.82)', 2.0);
+    roundRectPath(ctx, -30, -70, 60, 11, 5); ctx.fillStyle = '#5b4a37'; ctx.fill(); ctx.strokeStyle = '#0a0705'; ctx.lineWidth = 3; ctx.stroke();
+    ek(ctx, 0, -64.5, 5, 5, '#cdbd9a', '#1a130c', 1.6);
+    ctx.restore();
+    drawPalmOnGlass(ctx, -36, 86, -0.16, 0.95, t, imp, '#c7bda8', '#7e725d', 0.05);
+    drawPalmOnGlass(ctx, 38, 84, 0.18, 0.95, t, imp, '#cfc5b0', '#847862', 0.05);
+  } else if (variant === 'facelessVisitor') {
+    /* 灰白长袍与披肩 */
+    paintPoly(ctx, [[-72, 126], [-58, 62], [-26, 44], [26, 44], [58, 62], [72, 126]], '#5f6e73', '#07090a', 4);
+    paintPoly(ctx, [[-26, 48], [0, 74], [26, 48], [16, 40], [0, 56], [-16, 40]], '#7f8f93', '#07090a', 2.6);
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -32 + k * 16, 56, -46 + k * 23, 122, k % 2 ? 'rgba(206,218,218,0.25)' : 'rgba(10,16,18,0.48)', 2.4);
+    ctx.save(); ctx.translate(0, -22 + Math.sin(t * 1.5) * 1.2); ctx.rotate(Math.sin(t * 1.1) * 0.02);
+    /* 两侧垂落的湿发帘 */
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 3; k++) {
+        const sway = Math.sin(t * 2.0 + k * 1.1 + side) * 4.5;
+        taperedLimb(ctx, [[side * (30 + k * 5), -38 + k * 10], [side * (48 + k * 4) + sway * 0.4, 10 + k * 6], [side * (40 + k * 6) + sway, 74 + k * 8]], [11, 8, 3.4], k % 2 ? '#10151a' : '#191f25', '#030506', 2.4);
+      }
+    }
+    limbPath(ctx, [[0, 38], [0, 56]], '#9c9a9b', 20, '#07090a', 3);
+    drawSkinHead(ctx, 0, 0, 39, 47, '#ded9d0', '#939195', { neck: false, ears: true });
+    /* 完全空白的脸：只有两道极浅凹陷，没有眼睛 */
+    ek(ctx, -15, -4, 11, 6, 'rgba(120,118,124,0.24)');
+    ek(ctx, 15, -4, 11, 6, 'rgba(120,118,124,0.24)');
+    strokeLine(ctx, 8, -38, 2, -12, 'rgba(86,84,90,0.55)', 2.0);
+    strokeLine(ctx, 2, -12, 8, 6, 'rgba(86,84,90,0.46)', 1.8);
+    /* 嘴缝随着凝视越裂越开 */
+    const mo = (0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * 1.6))) * (0.35 + Math.max(0, imp) * 0.9);
+    ek(ctx, 0, 24, 3 + mo * 9, 2 + mo * 11, '#070506', 'rgba(24,18,20,0.85)', 1.6);
+    strokeLine(ctx, -16, 4, -19, 34 + Math.sin(t * 2.4) * 4, 'rgba(16,12,16,0.6)', 2.2);
+    strokeLine(ctx, 17, 4, 18, 30 + Math.sin(t * 2.1) * 4, 'rgba(16,12,16,0.55)', 2.0);
+    ctx.restore();
+    drawPalmOnGlass(ctx, -42, 78, -0.3, 1.0, t, imp, '#d6d1c8', '#8c8a8c', 0.04);
+    drawPalmOnGlass(ctx, 42, 76, 0.3, 1.0, t, imp, '#dcd7ce', '#908e90', 0.04);
+  } else if (variant === 'breakerGhost') {
+    /* 电工工装与反光条 */
+    paintPoly(ctx, [[-74, 124], [-62, 64], [-28, 46], [28, 46], [62, 64], [74, 124]], '#20292c', '#040607', 4);
+    paintPoly(ctx, [[-66, 96], [66, 96], [61, 114], [-61, 114]], '#b89434', '#181306', 2.4);
+    paintPoly(ctx, [[-58, 70], [58, 70], [54, 86], [-54, 86]], '#b89434', '#181306', 2.4);
+    ctx.save(); ctx.translate(0, -20 + Math.sin(t * 2.4) * 1.0); ctx.rotate(Math.sin(t * 2.2) * 0.03 + 0.04);
+    limbPath(ctx, [[0, 40], [0, 56]], '#5f7275', 22, '#040607', 3);
+    drawSkinHead(ctx, 0, 0, 42, 49, '#a3b5b0', '#55696b', { neck: false, ears: true });
+    paintPoly(ctx, [[-42, -14], [-30, -44], [0, -56], [26, -46], [42, -12], [24, -28], [0, -32], [-24, -26]], '#151a1b', '#030404', 2.6);
+    /* 发着冷光的灯眼 */
+    for (const ex of [-17, 17]) {
+      ek(ctx, ex, -5, 13, 14, '#070a0b', '#1c282a', 2.6);
+      ek(ctx, ex, -5, 8.2, 9.0, '#c9f7ff');
+      ek(ctx, ex - 2, -8, 3.0, 3.0, 'rgba(255,255,255,0.92)');
+    }
+    /* 保险丝格栅嘴 */
+    roundRectPath(ctx, -22, 17, 44, 23, 5); ctx.fillStyle = '#141819'; ctx.fill(); ctx.strokeStyle = '#050606'; ctx.lineWidth = 3; ctx.stroke();
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -14 + k * 7, 20, -14 + k * 7, 37, 'rgba(158,180,176,0.72)', 2.0);
+    ctx.restore();
+    /* 四周迸溅的电火花 */
+    for (let i = 0; i < 8; i++) {
+      const a = t * 19 + i * 1.7;
+      const sx = Math.sin(a * 1.3 + i) * 46, sy = -26 + Math.cos(a * 1.7 + i * 2.1) * 48;
+      ctx.beginPath(); ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + Math.sin(a * 3.1) * 14, sy + Math.cos(a * 2.7) * 14);
+      ctx.lineTo(sx + Math.sin(a * 4.3 + 1) * 24, sy + Math.cos(a * 3.9 + 1) * 22);
+      ctx.strokeStyle = i % 2 ? 'rgba(208,246,255,0.9)' : 'rgba(120,214,236,0.78)'; ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    drawPalmOnGlass(ctx, -38, 84, -0.2, 0.98, t, imp, '#93a5a0', '#52676a', 0.05);
+    drawPalmOnGlass(ctx, 40, 86, 0.22, 0.98, t, imp, '#9caaa4', '#586b6c', 0.05);
+  } else if (variant === 'spiderPatient') {
+    /* 拱起的病号服背脊 */
+    paintPoly(ctx, [[-78, 126], [-62, 68], [-28, 48], [28, 48], [62, 68], [78, 126]], '#8c9aa0', '#07090a', 4);
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -42 + k * 20, 62, -56 + k * 28, 124, k % 2 ? 'rgba(190,204,208,0.24)' : 'rgba(16,24,28,0.48)', 2.4);
+    /* 四角贴窗的四只手 */
+    drawPalmOnGlass(ctx, -52, 92, -0.4, 0.9, t, imp, '#b3bbb0', '#697269', 0.05);
+    drawPalmOnGlass(ctx, 52, 92, 0.4, 0.9, t, imp, '#bac2b7', '#6f786f', 0.05);
+    drawPalmOnGlass(ctx, -46, -86, 2.7, 0.72, t, imp, '#a9b1a6', '#626b62', 0.05);
+    drawPalmOnGlass(ctx, 46, -86, -2.7, 0.72, t, imp, '#b0b8ad', '#687168', 0.05);
+    /* 低垂的头与湿发帘 */
+    ctx.save(); ctx.translate(0, -8 + Math.sin(t * 2.6) * 1.4); ctx.rotate(Math.sin(t * 1.9) * 0.03 + 0.05);
+    const hg2 = lg(ctx, -50, -70, 50, 80, [[0, '#050608'], [0.5, '#151a20'], [1, '#040507']]);
+    ctx.beginPath();
+    ctx.moveTo(-50, 40); ctx.quadraticCurveTo(-62, -12, -38, -48); ctx.quadraticCurveTo(0, -68, 38, -48);
+    ctx.quadraticCurveTo(62, -12, 50, 40); ctx.quadraticCurveTo(34, 74, 20 + Math.sin(t * 2.2) * 4, 96);
+    ctx.quadraticCurveTo(8, 74, 0, 86); ctx.quadraticCurveTo(-8, 74, -20 + Math.sin(t * 2.2 + 1) * 4, 96);
+    ctx.quadraticCurveTo(-34, 74, -50, 40); ctx.closePath();
+    ctx.fillStyle = hg2; ctx.fill(); ctx.strokeStyle = '#020304'; ctx.lineWidth = 3.4; ctx.stroke();
+    /* 发帘中倒悬的惨白脸 */
+    ctx.save(); ctx.translate(0, 4); ctx.rotate(0.08 + Math.sin(t * 3) * 0.02);
+    ek(ctx, 0, 0, 31, 36, '#d9dfd4', '#0b0e0d', 3.2);
+    ek(ctx, -14, -5, 8, 9, '#040506'); ek(ctx, 14, -5, 8, 9, '#040506');
+    ek(ctx, -13, -6, 2.2, 2.2, 'rgba(240,246,238,0.9)'); ek(ctx, 15, -6, 2.2, 2.2, 'rgba(240,246,238,0.9)');
+    ctx.beginPath(); ctx.moveTo(-22, 14); ctx.quadraticCurveTo(0, 32 + Math.sin(t * 5) * 3, 22, 14); ctx.quadraticCurveTo(0, 22, -22, 14); ctx.closePath();
+    ctx.fillStyle = '#1d0709'; ctx.fill(); ctx.strokeStyle = '#090304'; ctx.lineWidth = 2.6; ctx.stroke();
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -15 + k * 7.4, 16.5, -13 + k * 6.6, 24.0, 'rgba(228,222,204,0.8)', 1.8);
+    ctx.restore();
+    for (let k = 0; k < 9; k++) {
+      const x0 = -36 + k * 9;
+      strokeLine(ctx, x0, -44 + Math.abs(k - 4) * 2, x0 * 1.25 + Math.sin(t * 2.4 + k) * 4, 74 - (k % 2) * 12, k % 2 ? 'rgba(92,104,116,0.55)' : 'rgba(26,32,40,0.62)', 2.0);
+    }
+    ctx.restore();
+  } else if (variant === 'splitTwin') {
+    /* 分裂后的幽灵诡童：灰蓝裙装、惨白皮肤与空洞眼窝 */
+    paintPoly(ctx, [[-68, 124], [-58, 66], [-26, 46], [26, 46], [58, 66], [68, 124]], '#a9b6ba', '#060808', 4);
+    paintPoly(ctx, [[-22, 50], [0, 68], [22, 50], [14, 42], [0, 54], [-14, 42]], '#6d7b80', '#060808', 2.6);
+    ctx.save(); ctx.translate(0, -22 + Math.sin(t * 2.2) * 1.2); ctx.rotate(Math.sin(t * 1.8) * 0.04);
+    limbPath(ctx, [[0, 42], [0, 54]], '#9aa6aa', 20, '#060808', 3);
+    drawSkinHead(ctx, 0, 0, 40, 47, '#dfe5e6', '#8d9aa0', { neck: false, ears: false });
+    const hg3 = lg(ctx, -50, -56, 50, 44, [[0, '#07090d'], [0.5, '#1a2026'], [1, '#05070a']]);
+    ctx.beginPath();
+    ctx.moveTo(-46, 30); ctx.quadraticCurveTo(-56, -16, -34, -46); ctx.quadraticCurveTo(0, -64, 34, -46);
+    ctx.quadraticCurveTo(56, -16, 46, 30); ctx.quadraticCurveTo(38, 4, 28, -18);
+    ctx.quadraticCurveTo(14, -4, 4, -22); ctx.quadraticCurveTo(-10, -4, -22, -22); ctx.quadraticCurveTo(-36, 2, -46, 30);
+    ctx.closePath(); ctx.fillStyle = hg3; ctx.fill(); ctx.strokeStyle = '#030405'; ctx.lineWidth = 3.4; ctx.stroke();
+    for (const ex of [-15, 15]) {
+      ek(ctx, ex, -2, 9.4, 12.0, '#040608');
+      ek(ctx, ex - 0.8, -2.6, 2.0, 2.2, 'rgba(224,240,244,0.9)');
+    }
+    strokeLine(ctx, -15, 25, 15, 25, '#17080c', 3.2);
+    for (let k = 0; k < 5; k++) strokeLine(ctx, -11 + k * 5.4, 20.5, -10 + k * 5.0, 29.5, 'rgba(20,26,32,0.86)', 1.8);
+    ctx.restore();
+    drawPalmOnGlass(ctx, -36, 84, -0.22, 0.86, t, imp, '#d6dee0', '#89969c', 0.04);
+    drawPalmOnGlass(ctx, 36, 82, 0.22, 0.86, t, imp, '#dce4e6', '#8e9ba0', 0.04);
+  } else {
+    /* 兜底：苍白面孔贴窗 */
+    paintPoly(ctx, [[-70, 122], [-56, 64], [-26, 46], [26, 46], [56, 64], [70, 122]], '#2a3138', '#070909', 4);
+    ctx.save(); ctx.translate(0, -16);
+    drawSkinHead(ctx, 0, 0, 40, 47, '#d8d4cc', '#8b898e', { neck: false, ears: false });
+    for (const ex of [-15, 15]) { ek(ctx, ex, -3, 9, 11, '#050608'); ek(ctx, ex, -3, 2.0, 2.2, 'rgba(236,240,244,0.88)'); }
+    ek(ctx, 0, 24, 10, 6, '#1b0c10', '#080405', 2.0);
+    ctx.restore();
+    drawPalmOnGlass(ctx, -36, 82, -0.16, 0.86, t, imp, '#c9c5be', '#878489', 0.04);
+    drawPalmOnGlass(ctx, 36, 80, 0.16, 0.86, t, imp, '#cfcbc4', '#8b888d', 0.04);
+  }
+  ctx.restore();
+}
+
 function drawPoundBust(ctx, cx, cy, t, sc) {
   const imp = sc.impact || 0;
   const p = clamp(sc.p || 0);
@@ -6748,7 +7432,7 @@ function drawPoundBust(ctx, cx, cy, t, sc) {
     drawPalmOnGlass(ctx, 40, 76, 0.34, 1.28, t, imp, '#979b87', '#5d6355', 0.07);
     drawPalmOnGlass(ctx, -42, -34, 2.5, 1.04, t, imp, '#828675', '#4f5548', 0.06);
     drawPalmOnGlass(ctx, 42, -34, -2.5, 1.04, t, imp, '#8b8f7c', '#555b4e', 0.06);
-  } else {
+  } else if (variant === 'floatingGirl') {
     /* floatingGirl 未悬浮时的贴窗（备用）：短发女孩的脸贴在玻璃上 */
     glassFogSwipe(ctx, { x: -70, y: -120, w: 140, h: 240 }, 0.16, t);
     paintPoly(ctx, [[-62, 124], [-52, 66], [-22, 48], [22, 48], [52, 66], [62, 124]], '#262d3a', '#070909', 4);
@@ -6769,6 +7453,9 @@ function drawPoundBust(ctx, cx, cy, t, sc) {
     ctx.restore();
     drawPalmOnGlass(ctx, -36, 82, -0.14, 0.74, t, imp, '#d2cdc6', '#8b888c', 0.04);
     drawPalmOnGlass(ctx, 36, 80, 0.14, 0.74, t, imp, '#d8d3cc', '#908d92', 0.04);
+  } else {
+    /* 新机制怪物被关在门外：按各自特征绘制贴窗半身 */
+    drawExtraMonsterBust(ctx, variant, t, imp);
   }
   ctx.restore();
 }
@@ -7497,7 +8184,12 @@ const GAMEOVER_DESC = {
   tentacleGuard: '帽檐下的触手，缠住了你的脖子。',
   longArms: '那双手，比门缝合上的速度更快。',
   chainsawButcher: '电锯的轰鸣，在轿厢里戛然而止。',
-  mimicPassenger: '它穿着和乘客一样的衣服，可那张脸在门槛前裂开了。'
+  mimicPassenger: '它穿着和乘客一样的衣服，可那张脸在门槛前裂开了。',
+  splitTwin: '双胞胎一左一右挤进轿厢，笑着抓紧了你的手。',
+  puppetCorpse: '头顶的细线绷紧，它歪着脖子走进了电梯。',
+  facelessVisitor: '它停在你面前，那张空白的脸慢慢裂开了一条缝。',
+  breakerGhost: '灯光熄灭前，它带着一身电火花贴上了你的脸。',
+  spiderPatient: '四肢从门框两侧收拢，那张倒着的脸贴到了你眼前。'
 };
 
 /* 当前这一局的全部运行时数据 */
@@ -7548,6 +8240,9 @@ const game = {
   pendingClose: 0,
   closeLockAt: 0,
   closeTime: CONFIG.door.closeTime,
+  phantomPending: 0,
+  phantomSpawned: false,
+  breakerBlackoutUntil: -1,
   toast: null,
   combo: 0,
   bestCombo: 0,
@@ -7583,6 +8278,8 @@ function isMonsterDisguised(e) {
   if (e.type === 'swirlKid') return (e.reveal || 0) < 0.35;
   if (e.type === 'tentacleGuard') return (e.revealTent || 0) < 0.35;
   if (e.type === 'floatingGirl') return !e.floated && e.z > CONFIG.actors.monster.floatingGirl.triggerZ;
+  if (e.type === 'splitTwin') return !e.splitDone;
+  if (e.type === 'facelessVisitor') return !e.stareStarted && (e.reveal || 0) < 0.4;
   return false;
 }
 
@@ -7627,10 +8324,13 @@ function rollModifier(floor, forceHard) {
 }
 
 function pickMonsterType(belowK) {
+  const bt = CONFIG.spawn.belowTen;
+  const newSet = ['splitTwin', 'puppetCorpse', 'facelessVisitor', 'breakerGhost', 'spiderPatient'];
   const list = CONFIG.spawn.monsterWeights.map(([type, w]) => {
     let weight = w;
-    if (belowK > 0 && type === 'chainsawButcher') weight += CONFIG.spawn.belowTen.chainsawWeightAdd * belowK;
-    if (belowK > 0 && type === 'mimicPassenger') weight += CONFIG.spawn.belowTen.mimicWeightAdd * belowK;
+    if (belowK > 0 && type === 'chainsawButcher') weight += bt.chainsawWeightAdd * belowK;
+    if (belowK > 0 && type === 'mimicPassenger') weight += bt.mimicWeightAdd * belowK;
+    if (belowK > 0 && newSet.indexOf(type) >= 0) weight += bt.newMonsterWeightAdd * belowK;
     return [type, weight];
   });
   return pickWeighted(list);
@@ -7648,6 +8348,15 @@ function estimateTravelTime(type, speed) {
     return t1 + cfg.lungeAtZ / (speed * cfg.lungeMul);
   }
   if (type === 'floatingGirl') return 1 / speed;
+  if (type === 'puppetCorpse') {
+    const cyc = cfg.freezeTime + cfg.lurchTime;
+    return 1 / (speed * cfg.lurchMul * (cfg.lurchTime / cyc));
+  }
+  if (type === 'facelessVisitor') return 1 / speed + cfg.stareTime;
+  if (type === 'spiderPatient') {
+    const t1 = (1 - cfg.dashAtZ) / speed;
+    return t1 + cfg.dashAtZ / (speed * cfg.dashMul);
+  }
   return 1 / speed;
 }
 
@@ -7696,16 +8405,28 @@ function generateEvent(floor) {
     }
   } else if (kind === 'monsters') {
     const twoChance = band.twoMonsters + (k > 0 ? bt.twoMonstersAdd * k : 0);
-    const count = night ? 2 : (Math.random() < twoChance ? 2 : 1);
+    const nightCfg = S.nightmare || { thirdMonsterChance: 0.30 };
+    const count = night
+      ? (Math.random() < nightCfg.thirdMonsterChance ? 3 : 2)
+      : (Math.random() < twoChance ? 2 : 1);
     if (count === 1) {
       addMonster(pickMonsterType(k), L.monsterSingle[0], 0);
     } else {
-      const t1 = pickMonsterType(k);
-      let t2 = pickMonsterType(k);
-      for (let tries = 0; tries < 5 && t2 === t1; tries++) t2 = pickMonsterType(k);
-      if (night && t1 === 'floatingGirl' && t2 === 'floatingGirl') t2 = 'zombieOffice';
-      addMonster(t1, L.monsterDouble[0], 0);
-      addMonster(t2, L.monsterDouble[1], S.stagger.monsterDelay);
+      const lanes = count === 3 ? L.monsterTriple : L.monsterDouble;
+      const used = [];
+      for (let i = 0; i < count; i++) {
+        let t = pickMonsterType(k);
+        let guard = 0;
+        while (used.indexOf(t) >= 0 && guard < 8) {
+          t = pickMonsterType(k);
+          if (night && t === 'floatingGirl') t = 'zombieOffice';
+          guard++;
+        }
+        if (used.indexOf(t) >= 0) t = 'zombieOffice';
+        if (night && t === 'floatingGirl' && i === count - 1) t = 'zombieOffice';
+        used.push(t);
+        addMonster(t, lanes[i], i * S.stagger.monsterDelay);
+      }
     }
   } else if (kind === 'mixed') {
     const twoChance = band.mixedTwoHumans + (k > 0 ? bt.mixedTwoHumansAdd * k : 0);
@@ -7741,6 +8462,20 @@ function generateEvent(floor) {
     spawnAt = Math.max(S.stagger.trapMinSpawnDelay, spawnAt);
     if (k > 0 && Math.random() < 0.45) spawnAt += bt.farStartRelief * k * Math.random();
     plan.push({ role: 'monster', type: mType, lane: jitterLane(L.mixedMonster, 0.025), spawnAt, speed: mSpeed });
+    /* 惊魂层：一定概率还有第二只更晚出现的尾随怪物 */
+    const nightCfg = S.nightmare || { secondTrapChance: 0.32 };
+    if (night && Math.random() < nightCfg.secondTrapChance) {
+      let m2 = pickMonsterType(k);
+      for (let tries = 0; tries < 5 && (m2 === 'floatingGirl' || m2 === 'splitTwin') ; tries++) m2 = pickMonsterType(k);
+      if (m2 === 'floatingGirl' || m2 === 'splitTwin') m2 = 'zombieOffice';
+      if (m2 === mType) m2 = (mType === 'spiderPatient' ? 'puppetCorpse' : 'spiderPatient');
+      const m2Cfg = CONFIG.actors.monster[m2];
+      const m2Speed = randRange(m2Cfg.speed[0], m2Cfg.speed[1]);
+      const travel2 = estimateTravelTime(m2, m2Speed);
+      const arrive2 = lastArrive + trapGap + S.stagger.secondTrapDelay;
+      const spawnAt2 = Math.max(S.stagger.trapMinSpawnDelay, arrive2 - travel2);
+      plan.push({ role: 'monster', type: m2, lane: jitterLane(0.33, 0.025), spawnAt: spawnAt2, speed: m2Speed });
+    }
   }
   /* 回响楼层：第一波之后再追加第二波（可能先来一个正常人，再跟一只怪物） */
   if (game.modifier && game.modifier.type === 'echo' && plan.length > 0) {
@@ -7777,17 +8512,19 @@ function generateEvent(floor) {
  * ===================================================================== */
 function makeEntity(spec) {
   const cfg = spec.role === 'human' ? CONFIG.actors.human[spec.type] : CONFIG.actors.monster[spec.type];
-  let speed = spec.speed || randRange(cfg.speed[0], cfg.speed[1]);
-  if (spec.role === 'monster') {
+  let speed = spec.rawSpeed != null ? spec.rawSpeed : (spec.speed || randRange(cfg.speed[0], cfg.speed[1]));
+  if (spec.role === 'monster' && spec.rawSpeed == null) {
     speed *= getMonsterSpeedRamp(game.floor);
     if (game.modifier && game.modifier.type === 'haste') speed *= CONFIG.anomaly.types.haste.speedMul;
   }
-  const disguise = spec.type === 'mimicPassenger' ? (spec.disguise || pick(['officeWorker', 'securityGuard'])) : null;
+  const disguisePool = CONFIG.spawn.mimicDisguises || ['officeWorker', 'securityGuard'];
+  const disguise = spec.type === 'mimicPassenger' ? (spec.disguise || pick(disguisePool)) : null;
   return {
     id: ++game.nextEntityId,
     role: spec.role,
     type: spec.type,
     lane: spec.lane,
+    baseLane: spec.lane,
     z: 1.0,
     speed,
     baseSpeed: speed,
@@ -7803,6 +8540,17 @@ function makeEntity(spec) {
     lunge: false,
     dashing: false,
     dashAnim: 0,
+    splitDone: false,
+    splitCue: false,
+    jerkT: Math.random() * 0.5,
+    jerkCue: false,
+    stareStarted: false,
+    stareT: 0,
+    stareDone: false,
+    breakCue: false,
+    zigT: Math.random() * TAU,
+    spawnFade: spec.spawnFade != null ? spec.spawnFade : null,
+    blockedT: 0,
     locked: false,
     refused: false,
     boardT: 0,
@@ -7848,14 +8596,23 @@ function updateEntities(dt) {
       e.enterT = clamp(e.enterT + dt * 3.4, 0, 1);
       continue;
     }
-    /* ---- 被满员拦在门口 / 门外 ---- */
+    /* ---- 被满员拦在门口：愣一下后退回走廊并离开，不再挡在脸前 ---- */
     if (e.state === 'blocked') {
-      e.walkPhase += dt * 2.0;
+      e.blockedT = (e.blockedT || 0) + dt;
+      if (e.blockedT < 0.24) {
+        e.z = 0.015;
+        e.walkPhase += dt * 2.2;
+      } else {
+        e.z = Math.min(0.30, e.z + dt * 0.66);
+        e.walkPhase += dt * (2.8 + (e.z - 0.015) * 10);
+        if (e.z >= 0.295) e.state = 'gone';
+      }
       continue;
     }
 
     /* ---- 正在移动的 active 实体 ---- */
     if (e.state !== 'active') continue;
+    if (e.spawnFade != null && e.spawnFade < 1) e.spawnFade = Math.min(1, e.spawnFade + dt * 4.4);
     if (e.locked) continue;
 
     if (st !== 'EVENT' && st !== 'CLOSING') continue;
@@ -7920,6 +8677,89 @@ function updateEntities(dt) {
       if (e.type === 'swirlKid') e.reveal = smoothstep(0.72, 0.48, e.z);
       if (e.type === 'tentacleGuard') e.revealTent = smoothstep(0.80, 0.50, e.z);
 
+      /* 双生诡童：走到中段一分为二，左右夹击 */
+      if (e.type === 'splitTwin' && !e.splitDone && e.z <= cfg.splitZ) {
+        e.splitDone = true;
+        e.splitCue = true;
+        const twinSide = e.lane >= 0 ? -1 : 1;
+        const twin = makeEntity({
+          role: 'monster', type: 'splitTwin',
+          lane: clamp(e.lane + twinSide * 0.30, -0.40, 0.40),
+          spawnAt: 0, rawSpeed: e.baseSpeed * cfg.cloneSpeedMul
+        });
+        twin.state = 'active';
+        twin.z = Math.min(0.985, e.z + cfg.splitGap);
+        twin.splitDone = true;
+        twin.splitCue = true;
+        twin.walkPhase = e.walkPhase + 1.7;
+        game.entities.push(twin);
+        AudioEngine.splitCue();
+        game.shake = Math.max(game.shake, 1.9);
+        game.tickPulse = 1;
+      }
+      /* 提线尸：定格不动，随后猛然抽动前扑 */
+      if (e.type === 'puppetCorpse') {
+        e.jerkT = (e.jerkT || 0) + dt;
+        const cyc = cfg.freezeTime + cfg.lurchTime;
+        const phaseT = e.jerkT % cyc;
+        const lurching = phaseT >= cfg.freezeTime;
+        e.dashing = lurching;
+        e.speed = lurching ? e.baseSpeed * cfg.lurchMul : 0;
+        if (lurching) {
+          if (!e.jerkCue) {
+            e.jerkCue = true;
+            AudioEngine.creakCue();
+            game.shake = Math.max(game.shake, 0.9);
+          }
+        } else {
+          e.jerkCue = false;
+        }
+      }
+      /* 无面访客：到门口停住凝视，随后突然暴起 */
+      if (e.type === 'facelessVisitor') {
+        e.reveal = smoothstep(0.78, 0.60, e.z);
+        if (!e.stareStarted && e.z <= cfg.stareZ) {
+          e.stareStarted = true;
+          e.stareT = 0;
+          e.speed = 0;
+          e.reveal = 1;
+          AudioEngine.stareCue();
+          game.shake = Math.max(game.shake, 1.4);
+          game.tickPulse = 1;
+          setToast('它停在门口，直直盯着你...', 'info', 1.1);
+        } else if (e.stareStarted && !e.stareDone) {
+          e.stareT += dt;
+          if (e.stareT >= cfg.stareTime) {
+            e.stareDone = true;
+            e.speed = e.baseSpeed * cfg.resumeMul;
+            AudioEngine.glitchCue();
+            game.shake = Math.max(game.shake, 1.8);
+          }
+        }
+      }
+      /* 断电幽灵：靠近后让整层灯管熄灭 */
+      if (e.type === 'breakerGhost') {
+        if (!e.breakCue && e.z <= cfg.blackoutZ) {
+          e.breakCue = true;
+          game.breakerBlackoutUntil = game.time + cfg.blackoutTime;
+          AudioEngine.powerDownCue();
+          game.shake = Math.max(game.shake, 2.3);
+          game.tickPulse = 1;
+          setToast('灯光骤灭！有东西在黑暗里靠近。', 'bad', 1.2);
+        }
+      }
+      /* 爬行病人：左右游走，接近后加速冲刺 */
+      if (e.type === 'spiderPatient') {
+        e.zigT = (e.zigT || 0) + dt;
+        e.lane = clamp((e.baseLane || 0) + Math.sin(e.zigT * 3.4 + (e.id || 0) * 0.7) * cfg.zigAmp, -0.42, 0.42);
+        if (!e.dashing && e.z <= cfg.dashAtZ) {
+          e.dashing = true;
+          e.speed = e.baseSpeed * cfg.dashMul;
+          AudioEngine.dashCue();
+          game.shake = Math.max(game.shake, 2.0);
+        }
+      }
+
       /* 前进 */
       e.z -= e.speed * dt;
       e.walkPhase += dt * (7.5 + e.speed * 8.5) * (e.dashing ? 1.5 : 1);
@@ -7951,15 +8791,20 @@ function updateEntities(dt) {
             /* 关闭到后半段或特殊状态：留在门外 */
             e.state = 'blocked';
             e.refused = true;
+            e.blockedT = 0;
           } else {
             e.state = 'gone';
           }
         } else {
-          /* 满员：谁也不能再进来 */
+          /* 满员：谁也不能再进来，乘客退回走廊后离开 */
           if (st === 'EVENT') {
-            if (e.state !== 'blocked') AudioEngine.uiTick();
+            if (e.state !== 'blocked') {
+              AudioEngine.uiTick();
+              if (game.passengers >= CONFIG.maxPassengers) setToast('已满员！门外的人进不来了', 'bad', 1.2);
+            }
             e.state = 'blocked';
             e.refused = true;
+            e.blockedT = 0;
           } else {
             e.state = 'gone';
           }
@@ -8071,6 +8916,9 @@ function resetRunState() {
   game.pendingClose = 0;
   game.closeLockAt = 0;
   game.closeTime = CONFIG.door.closeTime;
+  game.phantomPending = 0;
+  game.phantomSpawned = false;
+  game.breakerBlackoutUntil = -1;
   game.toast = null;
   game.combo = 0;
   game.bestCombo = 0;
@@ -8146,6 +8994,9 @@ function beginDescent() {
   game.closeLockAt = 0;
   game.closeTime = CONFIG.door.closeTime;
   game.lastBoardAt = -10;
+  game.phantomPending = 0;
+  game.phantomSpawned = false;
+  game.breakerBlackoutUntil = -1;
   const duration = Math.max(0.7, CONFIG.descent.baseTime + CONFIG.descent.timePerFloor * gap + randRange(-CONFIG.descent.jitter, CONFIG.descent.jitter));
   const tickTimes = [];
   for (let i = 0; i < gap; i++) tickTimes.push(duration * (0.20 + 0.60 * (i / gap)));
@@ -8179,6 +9030,9 @@ function startOpening() {
   game.pendingClose = 0;
   game.closeLockAt = 0;
   game.lastBoardAt = -10;
+  game.phantomPending = 0;
+  game.phantomSpawned = false;
+  game.breakerBlackoutUntil = -1;
   if (game.modifier) {
     game.stats.anomalies++;
     if (game.modifier.nightmare) game.stats.nightmareStops++;
@@ -8188,6 +9042,7 @@ function startOpening() {
   game.prevCorridor = game.corridor;
   game.corridorChangedAt = game.time;
   game.eventPlan = generateEvent(game.floor);
+  if (game.modifier && game.modifier.type === 'phantom') game.eventPlan = [];
   game.planWasEmpty = false;
   game.openTime = CONFIG.door.openTime;
   game.threatNearDone = false;
@@ -8201,8 +9056,37 @@ function enterEvent() {
   game.doorGap = 1;
   game.entities = game.eventPlan.map(makeEntity);
   game.planWasEmpty = game.entities.length === 0;
+  game.phantomPending = 0;
+  game.phantomSpawned = false;
+  if (game.modifier && game.modifier.type === 'phantom' && game.entities.length === 0) {
+    game.phantomPending = CONFIG.anomaly.types.phantom.delay;
+    game.planWasEmpty = false;
+  }
   game.eventPlan = [];
   game.threatNearDone = false;
+}
+
+/* 幽灵停靠：空楼层片刻后，一只怪物凭空贴到门前 */
+function spawnPhantomMonster() {
+  const def = CONFIG.anomaly.types.phantom || { spawnZ: 0.46 };
+  const k = getBelowTenK(game.floor);
+  let type = pickMonsterType(k);
+  for (let tries = 0; (type === 'floatingGirl' || type === 'splitTwin') && tries < 6; tries++) type = pickMonsterType(k);
+  if (type === 'floatingGirl' || type === 'splitTwin') type = 'facelessVisitor';
+  const cfg = CONFIG.actors.monster[type];
+  const spec = { role: 'monster', type, lane: pick([-0.24, 0.20, 0.04]), spawnAt: 0, speed: randRange(cfg.speed[0], cfg.speed[1]) };
+  const e = makeEntity(spec);
+  e.state = 'active';
+  e.z = def.spawnZ;
+  e.spawnFade = 0;
+  if (type === 'facelessVisitor') e.reveal = smoothstep(0.78, 0.60, e.z);
+  game.entities.push(e);
+  game.phantomSpawned = true;
+  game.planWasEmpty = false;
+  AudioEngine.glitchCue();
+  game.shake = Math.max(game.shake, 2.6);
+  game.tickPulse = 1;
+  setToast('有东西突然贴到了门前！', 'bad', 1.1);
 }
 
 function setToast(text, kind = 'info', dur = 1.35) {
@@ -8244,6 +9128,7 @@ function executeClose() {
   const mod = game.modifier;
   const slow = !!(mod && mod.type === 'slowDoor');
   game.pendingClose = 0;
+  game.phantomPending = 0;
   game.state = 'CLOSING';
   game.stateT = 0;
   game.closeT = 0;
@@ -8444,6 +9329,10 @@ function triggerJumpscare(e) {
   game.closeLockAt = 0;
   let scareType = e.type;
   if (e.type === 'mimicPassenger') scareType = e.disguise === 'securityGuard' ? 'tentacleGuard' : 'zombieOffice';
+  else if (e.type === 'splitTwin') scareType = 'floatingGirl';
+  else if (e.type === 'puppetCorpse' || e.type === 'spiderPatient') scareType = 'longArms';
+  else if (e.type === 'facelessVisitor') scareType = 'tallHatGhost';
+  else if (e.type === 'breakerGhost') scareType = 'tentacleGuard';
   game.jumpscare = { type: scareType, sourceType: e.type, entity: e, shown: false, k: 0 };
   game.flashRed = 1;
   game.flashWhite = 0.3;
@@ -8617,7 +9506,7 @@ function showEndingResult() {
   const score = saved * R.savedBonus + st.perfect * R.perfectBonus + st.blocked * R.blockedBonus
     + game.bestCombo * R.comboBonus - st.missed * R.missedPenalty;
   let letter = 'C';
-  if (score >= R.s && saved >= 11) letter = 'S';
+  if (score >= R.s && saved >= (R.sSaved || 11)) letter = 'S';
   else if (score >= R.a) letter = 'A';
   else if (score >= R.b) letter = 'B';
   const rankName = R.names[letter];
@@ -8744,6 +9633,10 @@ function refreshHintsAndThreat() {
         threat = 0.12;
         key = 'event-pending';
       }
+    } else if (game.phantomPending > 0) {
+      threat = 0.05;
+      hint = '这一层没人，按「关门」继续下降。';
+      key = 'event-phantom-wait';
     } else {
       threat = 0.05;
       if (game.planWasEmpty) {
@@ -8898,6 +9791,13 @@ function updateGame(dt) {
           game.pendingClose = 0;
           executeClose();
           break;
+        }
+      }
+      if (game.phantomPending > 0) {
+        game.phantomPending -= dt;
+        if (game.phantomPending <= 0) {
+          game.phantomPending = 0;
+          spawnPhantomMonster();
         }
       }
       const ok = updateEntities(dt);
@@ -9585,7 +10485,7 @@ function drawSceneForFrame(t) {
       else drawEntity(ctx, e, t);
     }
     drawCorridorFx(ctx, type, t, st, game);
-    if (game.modifier && game.modifier.type === 'blackout'
+    if (isBlackoutActive()
         && (st === 'OPENING' || st === 'EVENT' || st === 'CLOSING')) {
       const darkG = ctx.createLinearGradient(0, portal.y, 0, portal.y + portal.h);
       darkG.addColorStop(0, 'rgba(0,2,4,0.9)');
@@ -10230,6 +11130,9 @@ window.ElevatorGame = {
       game.closeLockAt = 0;
       game.closeTime = CONFIG.door.closeTime;
       game.lastBoardAt = -10;
+      game.phantomPending = 0;
+      game.phantomSpawned = false;
+      game.breakerBlackoutUntil = -1;
       game.toast = null;
       game.modifier = opts.modifier ? makeModifier(opts.modifier, !!opts.nightmare) : null;
       game.nextModifier = null;
@@ -10257,6 +11160,9 @@ window.ElevatorGame = {
       e.state = 'active';
       if (spec.z != null) e.z = spec.z;
       if (spec.floated) { e.floated = true; e.rise = spec.rise != null ? spec.rise : 0.85; e.speed = 0; }
+      if (spec.splitDone) { e.splitDone = true; e.splitCue = true; }
+      if (spec.dashing) { e.dashing = true; if (spec.speed) e.speed = spec.speed * 1.55; }
+      if (spec.reveal != null) e.reveal = spec.reveal;
       game.entities.push(e);
       return e;
     },
